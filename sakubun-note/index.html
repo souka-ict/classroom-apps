@@ -1,0 +1,229 @@
+<style>
+#snApp{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#29465c;background:#f3f8fc;padding:8px;box-sizing:border-box;width:100%}#snApp *{box-sizing:border-box}#snApp button,#snApp select{font:inherit}#snTop{display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid #bfd4e4;border-radius:10px;padding:8px;margin-bottom:7px}#snTitle{font-weight:700;color:#29618f}#snTools{display:flex;gap:5px;align-items:center;flex-wrap:wrap}#snTools button,#snTools select{border:1px solid #aac7da;background:#fff;color:#29618f;border-radius:8px;padding:6px 8px;font-weight:700;font-size:.82rem}#snStatus{background:#fff3cd;border:1px solid #ead17e;color:#73520d;border-radius:8px;padding:7px 9px;margin-bottom:7px;font-size:.82rem;font-weight:700}#snGuide{margin:0 0 7px;color:#607789;font-size:.82rem}#snCheck{border:0;background:#2f75ad;color:#fff;border-radius:8px;padding:7px 11px;font-weight:700;margin-bottom:7px}#snResult{display:none;background:#fff;border:1px solid #bfd4e4;border-radius:8px;padding:7px 10px;margin-bottom:7px;font-size:.82rem;line-height:1.6}#snResult.show{display:block}#snWork{display:grid;grid-template-columns:minmax(540px,1fr) 320px;gap:9px;align-items:start}#snPaperWrap{position:relative;overflow:auto;background:#fff;border:1px solid #bfd4e4;border-radius:10px;padding:9px;min-height:570px;-webkit-overflow-scrolling:touch}#snPaper{display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-start;width:max-content;min-width:100%}.snCol{display:flex;flex-direction:column;flex:0 0 auto}.snHead{height:29px;display:flex;align-items:center;justify-content:center;color:#29618f;font-size:.74rem;font-weight:700;white-space:nowrap}.snMetaName{margin-right:10px}.snBodyFirst{margin-right:18px}.snCell{position:relative;width:48px;height:48px;padding:0;border:0;border-top:1px solid #8cacc3;border-left:1px solid #8cacc3;border-right:1px solid #8cacc3;background:#fff;color:#111;font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;user-select:none}.snCell:last-child{border-bottom:1px solid #8cacc3}.snCell.snUnused{background:#f4f7f9;pointer-events:none}.snDirectInput[hidden]{display:none}.snDirectInput{position:absolute;z-index:4;margin:0;padding:0 2px;border:2px solid #e49a22;border-radius:0;background:#fff0c6;color:#111;text-align:center;font:inherit;font-size:1.3rem;line-height:1;outline:none;box-sizing:border-box}.snCell.active{background:#fff0c6;outline:3px solid #e49a22;outline-offset:-3px;z-index:2}.snCell.filled{background:#fbfdff}.snSmall{position:absolute;right:3px;top:3px;font-size:.72em}.snPunct{position:absolute;right:4px;top:4px;font-size:.75em}.snPunctEnd{position:absolute;right:3px;bottom:3px;font-size:.5em}.snLong{display:inline-block;transform:rotate(90deg)}.snQuoteKey{display:inline-block;transform:rotate(90deg)}.snQuote{position:absolute;display:block;font-size:.84em;line-height:1;transform:rotate(90deg);pointer-events:none}.snQuoteOpen{right:2px;bottom:2px}.snQuoteClose{left:2px;top:2px}.snQuotePairClose{left:2px;top:2px}.snQuotePairPeriod{right:3px;top:2px;font-size:.63em;transform:none}.snSpace{width:17px;height:17px;border:2px dashed #b3c5d3;border-radius:50%}#snPicker{background:#fff;border:1px solid #bfd4e4;border-radius:10px;padding:9px}.snPickerTitle{font-weight:700;margin-bottom:7px}.snTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}.snTab{border:1px solid #b7cedf;background:#eef6fb;color:#31536c;border-radius:8px;padding:6px 2px;font-weight:700;font-size:.84rem}.snTab.on{background:#2f75ad;color:#fff;border-color:#2f75ad}#snKeys{display:flex;direction:rtl;gap:5px;overflow-x:auto;align-items:flex-start;padding-bottom:3px;-webkit-overflow-scrolling:touch}.snKeyCol{display:grid;grid-template-rows:repeat(5,39px);gap:5px;min-width:39px;direction:ltr}.snKanjiCol{display:grid;grid-template-rows:repeat(10,39px);gap:5px;min-width:39px;direction:ltr}.snKey{min-width:39px;min-height:39px;padding:0;border:1px solid #c1d6e5;border-radius:8px;background:#f7fbfe;color:#111;font-size:1.16rem;font-weight:700}.snKey.blank{visibility:hidden}.snSymbols{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.snSymbols .snKey{width:48px;min-width:48px}.snSymbols .snAccent{min-width:65px;width:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:#fff5dd;border-color:#e4be74}.snSymbols .snAccent small{font-size:.55rem;margin-top:2px}.snActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.snAct{min-height:43px;border:1px solid #93b4cd;border-radius:8px;background:#eaf4fb;color:#2b638f;font-size:.76rem;font-weight:700;line-height:1.2}.snAct.space{background:#fff5dc;border-color:#e4c57b;color:#8b651b}.snNav{display:grid;grid-template-columns:repeat(3,46px);gap:5px;justify-content:center;margin-top:8px}.snNav button{height:42px;border:1px solid #9dbbd1;border-radius:8px;background:#eef6fc;color:#2f6b99;font-size:1.22rem;font-weight:700}.snUp{grid-column:2}.snLeft{grid-column:1}.snDown{grid-column:2}.snRight{grid-column:3}.snHint{font-size:.74rem;color:#748694;line-height:1.45;margin:8px 0 0}#snNotice{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:none;z-index:9999;background:#286291;color:#fff;border-radius:10px;padding:8px 14px;font-size:.8rem;font-weight:700;max-width:90%;text-align:center}#snNotice.show{display:block}@media(max-width:780px){#snWork{display:block}#snPaperWrap{min-height:0;margin-bottom:8px;padding:6px}#snPaper{justify-content:flex-start}.snCell{width:42px;height:42px;font-size:1.3rem}#snPicker{width:100%}}@media(max-width:480px){#snApp{padding:5px}.snCell{width:39px;height:39px;font-size:1.2rem}#snTitle{width:100%}}@media print{#snTop,#snStatus,#snGuide,#snCheck,#snResult,#snPicker,#snNotice{display:none!important}#snApp{padding:0;background:#fff}#snWork{display:block}#snPaperWrap{overflow:visible;border:0;padding:0;min-height:0}.snCell{width:11mm;height:11mm;background:#fff!important}.snCell.active{outline:0}}
+</style>
+
+<div id="snApp">
+  <div id="snTop">
+    <div id="snTitle">さくぶんノート</div>
+    <div id="snTools">
+      <label>ぎょうの かず
+        <select id="snCount">
+          <option value="60">5ぎょう</option>
+          <option value="96" selected>8ぎょう</option>
+          <option value="120">10ぎょう</option>
+          <option value="144">12ぎょう</option>
+        </select>
+      </label>
+      <button type="button" id="snClear">ぜんぶ けす</button>
+      <button type="button" id="snSave">テキストで ほぞん</button>
+      <button type="button" id="snPrint">PDFで ほぞん・いんさつ</button>
+    </div>
+  </div>
+
+  <div id="snStatus">さくぶんノートを よみこんでいます…</div>
+  <p id="snGuide">マスを おして、もじを えらんでね。みぎから たてに かいていくよ。</p>
+  <button type="button" id="snCheck">かきおわったら かくにん</button>
+  <div id="snResult"></div>
+  <div id="snLinePrompt" role="status" aria-live="polite" style="display:none;background:#fff4c2;border:2px solid #e5b344;border-radius:10px;padding:10px;margin-bottom:8px;font-weight:700;color:#664700;font-size:1rem;align-items:center;gap:10px;justify-content:space-between"><span id="snLinePromptText"></span><button type="button" id="snLinePromptClose" style="border:1px solid #bc8d2e;background:#fff;border-radius:8px;padding:6px 10px;white-space:nowrap">よんだよ ✓</button></div>
+
+  <div id="snWork">
+    <div id="snPaperWrap"><div id="snPaper"></div></div>
+    <div id="snPicker">
+      <div class="snPickerTitle" id="snTarget">さくぶんの もじ</div>
+      <div class="snTabs">
+        <button type="button" class="snTab on" data-tab="hira">ひらがな</button>
+        <button type="button" class="snTab" data-tab="kata">カタカナ</button>
+        <button type="button" class="snTab" data-tab="kanji">かんじ</button>
+      </div>
+      <div id="snKeys"></div>
+      <div class="snSymbols">
+        <button type="button" class="snKey" data-char="、">、</button>
+        <button type="button" class="snKey" data-char="。">。</button>
+        <button type="button" class="snKey" data-char="「" aria-label="かぎかっこを ひらく"><span class="snQuoteKey">「</span></button>
+        <button type="button" class="snKey" data-char="」" aria-label="かぎかっこを とじる"><span class="snQuoteKey">」</span></button>
+        <button type="button" class="snKey" data-char="ー">ー</button>
+        <button type="button" class="snKey snAccent" data-accent="dakuten" aria-label="てんてんを つける">゛<small>てんてん</small></button>
+        <button type="button" class="snKey snAccent" data-accent="handakuten" aria-label="まるを つける">゜<small>まる</small></button>
+      </div>
+      <div class="snActions">
+        <button type="button" class="snAct space" id="snSpace">○ あける</button>
+        <button type="button" class="snAct" id="snErase">このマスを<br>けす</button>
+        <button type="button" class="snAct" id="snUndo">↶ いっこ<br>もどす</button>
+      </div>
+      <div class="snNav">
+        <button type="button" class="snUp" data-move="up">↑</button>
+        <button type="button" class="snLeft" data-move="left">←</button>
+        <button type="button" class="snDown" data-move="down">↓</button>
+        <button type="button" class="snRight" data-move="right">→</button>
+      </div>
+      <p class="snHint">マスをタップしてから、もじをえらびます。</p>
+    </div>
+  </div>
+  <div id="snNotice"></div>
+</div>
+
+<script>
+(function(){
+  function start(){
+    var status=document.getElementById('snStatus');
+    try{
+      var app=document.getElementById('snApp');
+      if(!app){return;}
+      if(app.getAttribute('data-ready')==='1'){return;}
+      app.setAttribute('data-ready','1');
+
+      var ROWS=12, MAX=144, len=96, target='body', pos=0, metaPos=0, tab='hira', history=[],lastInput=null,directInputActive=false,directInput=null,directCommitSerial=0;
+      var state={body:empty(MAX),title:empty(ROWS),name:empty(ROWS)};
+      var hira=[
+        ['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],
+        ['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','を','','ん'],
+        ['ぁ','ぃ','ぅ','ぇ','ぉ'],['ゃ','','ゅ','','ょ'],['っ','','','','']
+      ];
+      var kata=toKatakana(hira);
+      var accentRows=[['かきくけこ','がぎぐげご'],['さしすせそ','ざじずぜぞ'],['たちつてと','だぢづでど'],['はひふへほ','ばびぶべぼ','ぱぴぷぺぽ'],['カキクケコ','ガギグゲゴ'],['サシスセソ','ザジズゼゾ'],['タチツテト','ダヂヅデド'],['ハヒフヘホ','バビブベボ','パピプペポ']];
+      var kanji=('木大小一二三四五六七八九十子空男女手天青見学校虫文正字山水雨上下日火田川竹月車人気本森出中町入名夕百円千花休金土糸目玉村白音赤生耳王口年立草先犬早貝林右足石左力').split('');
+
+      var paper=document.getElementById('snPaper');var paperWrap=document.getElementById('snPaperWrap');
+      var keys=document.getElementById('snKeys');
+      var notice=document.getElementById('snNotice');
+
+      load();
+      buildPaper();
+      drawKeys();
+      bind();
+      render();
+      status.style.display='none';
+
+      function empty(n){var a=[],i;for(i=0;i<n;i++){a.push('');}return a;}
+      function toKatakana(src){
+        var out=[],i,j,row,ch,code;
+        for(i=0;i<src.length;i++){row=[];for(j=0;j<src[i].length;j++){ch=src[i][j];if(!ch){row.push('');continue;}code=ch.charCodeAt(0);row.push(String.fromCharCode(code+96));}out.push(row);}return out;
+      }
+      function notify(msg){notice.textContent=msg;notice.className='show';setTimeout(function(){notice.className='';},1600);}
+      function promptLine(index){var banner=document.getElementById('snLinePrompt');document.getElementById('snLinePromptText').textContent=(Math.floor(index/ROWS)+1)+'ぎょうめを よんで、ただしく かけているか たしかめよう！';banner.style.display='flex';}
+      function checkpoint(){history.push({state:{body:state.body.slice(),title:state.title.slice(),name:state.name.slice()},len:len,target:target,pos:pos,metaPos:metaPos});if(history.length>40){history.shift();}}
+      function saveLocal(){try{localStorage.setItem('sakubunNoteGSv3',JSON.stringify({state:state,len:len}));}catch(e){}}
+      function load(){
+        try{
+          var raw=localStorage.getItem('sakubunNoteGSv3'),d,i;if(!raw){return;}d=JSON.parse(raw);if(d&&d.state){if([50,60,80,96,100,120,144].indexOf(d.len)>=0){len=({50:60,80:96,100:120})[d.len]||d.len;}for(i=0;i<MAX;i++){state.body[i]=(d.state.body&&d.state.body[i])||'';}for(i=0;i<ROWS;i++){state.title[i]=(d.state.title&&d.state.title[i])||'';state.name[i]=(d.state.name&&d.state.name[i])||'';}}
+        }catch(e){}
+      }
+      function makeCell(field,i){
+        var b=document.createElement('button');b.type='button';b.className='snCell';b.setAttribute('data-field',field);b.setAttribute('data-index',String(i));b.onclick=function(){target=field;if(field==='body'){pos=i;}else{metaPos=i;}lastInput=state[field][i]?{field:field,index:i}:null;directInputActive=true;render();};return b;
+      }
+      function makeCol(label,field,count,extra,start){
+        var c=document.createElement('div'),h=document.createElement('div'),i;c.className='snCol '+extra;h.className='snHead';h.textContent=label;c.appendChild(h);for(i=0;i<count;i++){c.appendChild(makeCell(field,start+i));}return c;
+      }
+      function buildPaper(){
+        var i;paper.innerHTML='';paper.appendChild(makeCol('だいめい','title',ROWS,'snMeta',0));
+        paper.lastChild.className='snCol snMeta';
+        paper.appendChild(makeCol('なまえ','name',ROWS,'snMeta snMetaName',0));
+        for(i=0;i<12;i++){paper.appendChild(makeCol('','body',ROWS,(i===0?'snBodyFirst ':'')+'snBodyCol',i*ROWS));paper.lastChild.setAttribute('data-col',String(i));}
+      }
+      function showValue(cell,val){
+        var s;if(!val){return;}if(val===' '){s=document.createElement('span');s.className='snSpace';cell.appendChild(s);return;}
+        if(val==='」。'){s=document.createElement('span');s.className='snQuote snQuotePairClose';s.textContent='」';cell.appendChild(s);s=document.createElement('span');s.className='snQuote snQuotePairPeriod';s.textContent='。';cell.appendChild(s);return;}
+        if(val.length===2&&(val.charAt(1)==='、'||val.charAt(1)==='。')){cell.appendChild(document.createTextNode(val.charAt(0)));s=document.createElement('span');s.className='snPunctEnd';s.textContent=val.charAt(1);cell.appendChild(s);return;}
+        if('ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ'.indexOf(val)>=0){s=document.createElement('span');s.className='snSmall';s.textContent=val;cell.appendChild(s);return;}
+        if(val==='、'||val==='。'){s=document.createElement('span');s.className='snPunct';s.textContent=val;cell.appendChild(s);return;}
+        if(val==='「'||val==='」'){s=document.createElement('span');s.className='snQuote '+(val==='「'?'snQuoteOpen':'snQuoteClose');s.textContent=val;cell.appendChild(s);return;}
+        if(val==='ー'){s=document.createElement('span');s.className='snLong';s.textContent=val;cell.appendChild(s);return;}
+        cell.textContent=val;
+      }
+      function render(){
+        var cells=app.querySelectorAll('.snCell'),i,field,idx,val,cols=app.querySelectorAll('.snBodyCol'),visible=Math.ceil(len/ROWS);
+        for(i=0;i<cells.length;i++){field=cells[i].getAttribute('data-field');idx=parseInt(cells[i].getAttribute('data-index'),10);val=state[field][idx]||'';cells[i].innerHTML='';cells[i].disabled=(field==='body'&&idx>=len);cells[i].className='snCell'+(field==='body'&&idx>=len?' snUnused':'')+(val?' filled':'')+(((field==='body'&&target==='body'&&idx===pos)||(field!=='body'&&target===field&&idx===metaPos))?' active':'');showValue(cells[i],val);}
+        for(i=0;i<cols.length;i++){cols[i].style.display=(parseInt(cols[i].getAttribute('data-col'),10)<visible)?'flex':'none';}
+        document.getElementById('snCount').value=String(len);
+        document.getElementById('snTarget').textContent=target==='body'?'さくぶんの もじ':(target==='title'?'だいめいの もじ':'なまえの もじ');
+        if(directInputActive){placeDirectInput();}else if(directInput){directInput.hidden=true;}saveLocal();
+      }
+      function placeDirectInput(){var cell=paper.querySelector('.snCell.active'),rect,wrapRect;if(!cell){return;}if(!directInput){directInput=document.createElement('input');directInput.type='text';directInput.inputMode='text';directInput.autocomplete='off';directInput.spellcheck=false;directInput.className='snDirectInput';directInput.addEventListener('input',function(e){if(!e.isComposing){commitDirectInput();}});directInput.addEventListener('compositionend',function(){var serial=directCommitSerial;setTimeout(function(){if(serial===directCommitSerial){commitDirectInput();}},0);});directInput.addEventListener('keydown',function(e){if(e.isComposing){return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();document.getElementById('snUndo').click();return;}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.key)>=0){e.preventDefault();move(e.key.slice(5).toLowerCase());}});paperWrap.appendChild(directInput);}rect=cell.getBoundingClientRect();wrapRect=paperWrap.getBoundingClientRect();directInput.hidden=false;directInput.setAttribute('aria-label',(target==='body'?'さくぶん':target==='title'?'だいめい':'なまえ')+'の えらんだ マスに かく');directInput.value=state[target][target==='body'?pos:metaPos]||'';directInput.style.left=(rect.left-wrapRect.left+paperWrap.scrollLeft)+'px';directInput.style.top=(rect.top-wrapRect.top+paperWrap.scrollTop)+'px';directInput.style.width=rect.width+'px';directInput.style.height=rect.height+'px';if(document.activeElement!==directInput){directInput.focus({preventScroll:true});}directInput.select();}
+      function commitDirectInput(){if(!directInputActive||directInput.hidden){return;}var typed=Array.from(directInput.value),n,ch,wasLast;directInput.value='';if(typed.length){directCommitSerial++;}if(!typed.length){var index=target==='body'?pos:metaPos;if(state[target][index]){checkpoint();state[target][index]='';render();}return;}for(n=0;n<typed.length;n++){ch=typed[n];if(ch==='\n'||ch==='\r'){continue;}wasLast=target==='body'?pos===len-1:metaPos===ROWS-1;insert(ch==='\t'?' ':ch);if(wasLast&&n<typed.length-1){notify('これいじょう マスに かけません');break;}}}
+      function makeKey(ch){var b=document.createElement('button');b.type='button';b.className='snKey'+(!ch?' blank':'');b.textContent=ch;if(ch){b.setAttribute('data-char',ch);b.onclick=function(){insert(ch);};}return b;}
+      function drawKeys(){
+        var source,i,j,col;keys.innerHTML='';keys.className='';
+        if(tab==='kanji'){for(i=0;i<kanji.length;i+=10){col=document.createElement('div');col.className='snKanjiCol';for(j=i;j<i+10&&j<kanji.length;j++){col.appendChild(makeKey(kanji[j]));}keys.appendChild(col);}}
+        else{source=tab==='hira'?hira:kata;for(i=0;i<source.length;i++){col=document.createElement('div');col.className='snKeyCol';for(j=0;j<5;j++){col.appendChild(makeKey(source[i][j]));}keys.appendChild(col);}}
+        var tabs=app.querySelectorAll('.snTab');for(i=0;i<tabs.length;i++){tabs[i].className='snTab'+(tabs[i].getAttribute('data-tab')===tab?' on':'');}
+      }
+      function canAttach(v){return !!v&&v!==' '&&v.length===1&&v.indexOf('、')<0&&v.indexOf('。')<0;}
+      function insert(ch){
+        var punc=(ch==='、'||ch==='。'),prev,writtenAt=pos;checkpoint();
+        if(target==='body'){
+          if(pos>=len){pos=len-1;}
+          lastInput={field:'body',index:pos};
+          if(ch==='。'&&(state.body[pos]==='」'||(pos>0&&state.body[pos-1]==='」'))){var quoteIndex=state.body[pos]==='」'?pos:pos-1;state.body[quoteIndex]='」。';lastInput={field:'body',index:quoteIndex};if(pos===quoteIndex&&pos<len-1){pos++;}render();return;}
+          if(punc&&pos>0&&pos%ROWS===0){prev=state.body[pos-1];if(canAttach(prev)){state.body[pos-1]=prev+ch;render();return;}}
+          if(punc&&pos===len-1&&canAttach(state.body[pos])){state.body[pos]=state.body[pos]+ch;render();return;}
+          state.body[pos]=ch;if(pos<len-1){pos++;}
+        }else{lastInput={field:target,index:metaPos};state[target][metaPos]=ch;if(metaPos<ROWS-1){metaPos++;}}
+        render();if(target==='body'&&writtenAt%ROWS===ROWS-1){promptLine(writtenAt);}
+      }
+      function addAccent(kind){
+        var field,index,current,i,plain,voiced,semi,at,converted;
+        if(!lastInput){notify('さきに もじを いれてね');return;}
+        field=lastInput.field;index=lastInput.index;current=state[field][index];
+        for(i=0;i<accentRows.length;i++){
+          plain=accentRows[i][0];voiced=accentRows[i][1];semi=accentRows[i][2];
+          at=plain.indexOf(current);if(at<0){at=voiced.indexOf(current);}if(at<0&&semi){at=semi.indexOf(current);}
+          if(at<0){continue;}
+          converted=kind==='dakuten'?voiced.charAt(at):(semi?semi.charAt(at):'');
+          if(converted&&converted!==current){checkpoint();state[field][index]=converted;render();return;}
+          break;
+        }
+        notify(kind==='dakuten'?'この もじには てんてんを つけられないよ':'この もじには まるを つけられないよ');
+      }
+      function move(dir){
+        var row,col,visible;
+        lastInput=null;
+        if(target==='body'){
+          row=pos%ROWS;col=Math.floor(pos/ROWS);visible=Math.ceil(len/ROWS);
+          if(dir==='up'&&row>0){pos--;}
+          if(dir==='down'&&row<ROWS-1&&pos+1<len){pos++;}
+          if(dir==='left'&&pos+ROWS<len){pos+=ROWS;}
+          if(dir==='right'){if(col>0){pos-=ROWS;}else{target='name';metaPos=row;}}
+        }else{
+          if(dir==='up'){metaPos=Math.max(0,metaPos-1);}if(dir==='down'){metaPos=Math.min(ROWS-1,metaPos+1);}if(dir==='left'){if(target==='title'){target='name';}else{target='body';pos=metaPos;}}if(dir==='right'&&target==='name'){target='title';}
+        }
+        render();
+      }
+      function bind(){
+        var i,tabs=app.querySelectorAll('.snTab'),sym=app.querySelectorAll('.snSymbols [data-char]'),accents=app.querySelectorAll('.snSymbols [data-accent]'),moves=app.querySelectorAll('[data-move]');
+        for(i=0;i<tabs.length;i++){tabs[i].onclick=function(){tab=this.getAttribute('data-tab');drawKeys();};}
+        for(i=0;i<sym.length;i++){sym[i].onclick=function(){insert(this.getAttribute('data-char'));};}
+        for(i=0;i<accents.length;i++){accents[i].onclick=function(){addAccent(this.getAttribute('data-accent'));};}
+        for(i=0;i<moves.length;i++){moves[i].onclick=function(){move(this.getAttribute('data-move'));};}
+        document.getElementById('snSpace').onclick=function(){insert(' ');};
+        document.getElementById('snErase').onclick=function(){checkpoint();if(target==='body'){if(pos>0){pos--;}state.body[pos]='';}else{if(metaPos>0){metaPos--;}state[target][metaPos]='';}lastInput=null;render();};
+        document.getElementById('snUndo').onclick=function(){var p;if(!history.length){notify('もどせる もじは ありません');return;}p=history.pop();state=p.state;len=p.len;target=p.target;pos=p.pos;metaPos=p.metaPos;lastInput=null;render();notify('ひとつ もどしました');};
+        document.getElementById('snCount').onchange=function(){var next=parseInt(this.value,10),i,has=false;if(next<len){for(i=next;i<MAX;i++){if(state.body[i]){has=true;break;}}if(has&&!confirm('へらしたマスに かいた もじが きえます。いいですか？')){this.value=String(len);return;}if(has){for(i=next;i<MAX;i++){state.body[i]='';}}}checkpoint();len=next;if(pos>=len){pos=len-1;}lastInput=null;render();};
+        document.getElementById('snClear').onclick=function(){if(!confirm('だいめい・なまえ・さくぶんを ぜんぶ けしますか？')){return;}checkpoint();state={body:empty(MAX),title:empty(ROWS),name:empty(ROWS)};target='body';pos=0;metaPos=0;lastInput=null;render();};
+        document.getElementById('snCheck').onclick=checkWriting;
+        document.getElementById('snLinePromptClose').onclick=function(){document.getElementById('snLinePrompt').style.display='none';};
+        document.getElementById('snSave').onclick=saveText;
+        document.getElementById('snPrint').onclick=function(){window.print();};
+        paperWrap.addEventListener('pointerdown',function(){directInputActive=true;});document.addEventListener('pointerdown',function(e){if(!paperWrap.contains(e.target)){directInputActive=false;}},true);
+      }
+      function checkWriting(){
+        var i,text='',msgs=[],box=document.getElementById('snResult');for(i=0;i<len;i++){text+=state.body[i];}text=text.replace(/\s/g,'');if(!text){msgs.push('さくぶんを かいてから かくにんしてね。');}else{if(/わたしわ|ぼくわ|きょうわ|せんせいわ/.test(text)){msgs.push('「わたしは」の「は」は、「は」と かくよ。');}if(text.charAt(text.length-1)!=='。'){msgs.push('さいごに「。」を つけたかな？');}}if(!msgs.length){msgs.push('かくにん できたよ！');}box.innerHTML='';for(i=0;i<msgs.length;i++){box.appendChild(document.createTextNode(msgs[i]));box.appendChild(document.createElement('br'));}box.className='show';
+      }
+      function saveText(){
+        var cols=Math.ceil(len/ROWS),lines=[],c,r,line,title=state.title.join(''),name=state.name.join(''),blob,url,a,fileName;
+        for(c=0;c<cols;c++){line='';for(r=0;r<ROWS;r++){line+=state.body[c*ROWS+r]||'';}lines.push(line.replace(/\s+$/,''));}
+        try{blob=new Blob(['\ufeffだいめい：'+title+'\nなまえ：'+name+'\n\n'+lines.join('\n')],{type:'text/plain;charset=utf-8'});url=URL.createObjectURL(blob);a=document.createElement('a');a.href=url;fileName=(title||'さくぶん').replace(/[\\/:*?"<>|]/g,'_');a.download=fileName+'.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);}catch(e){notify('この画面では ほぞんできませんでした');}
+      }
+    }catch(err){
+      if(status){status.style.background='#ffe2e2';status.style.borderColor='#e2a3a3';status.style.color='#8b1d1d';status.textContent='よみこみに しっぱいしました：'+(err&&err.message?err.message:String(err));}
+    }
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',start);
+  }else{
+    setTimeout(start,0);
+  }
+  window.addEventListener('load',start);
+  setTimeout(start,500);
+})();
+</script>
