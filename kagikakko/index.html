@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>かぎかっこ たんけん</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo" aria-hidden="true">「 」</span><span class="brand-full">ことばの きょうしつ</span><span class="brand-compact">かぎかっこ たんけん</span></div>
+  <span class="grade">小１ こくご</span>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span></span> ぶんの かきかた</div>
+    <h1>かぎかっこ<span> たんけん</span></h1>
+    <p>「　」の つかいかたを、マス目で れんしゅうしよう。</p></div>
+    <div class="motif" aria-hidden="true"><div class="sheet back"></div><div class="sheet front"><i></i><b></b></div><span class="spark a">✦</span><span class="spark b">✧</span><span class="spark c">✦</span></div>
+  </section>
+  <div class="mode-controls">
+  <nav id="levels" class="levels" aria-label="レベル"></nav>
+  <section class="card attack-bar" aria-labelledby="attack-title">
+    <div><h2 id="attack-title">タイムアタック</h2><p id="attack-caption">10もん れんぞく。まちがえたら おしまい。</p></div>
+    <button id="attack-start" class="primary">スタート</button>
+    <div id="attack-running" class="attack-running" hidden><span id="attack-clock" aria-label="タイム"></span><button id="attack-quit" class="text-button">やめる</button></div>
+  </section>
+  </div>
+  <section class="card exercise" aria-labelledby="prompt">
+    <div class="exercise-intro">
+      <div class="exercise-head"><div><span class="counter" id="counter"></span><h2 id="prompt"></h2></div><button id="hint" class="hint-button" aria-haspopup="dialog">✦ ヒント</button></div>
+      <p id="guide" class="instruction"></p>
+    </div>
+    <div class="paper"><div class="paper-title"><span>←</span> みぎから ひだりへ よもう</div><div id="grid" class="grid"></div><div class="paper-foot">たて 12 マス</div></div>
+    <div class="exercise-controls">
+      <section class="progress" aria-labelledby="tally-title">
+        <h2 id="tally-title">えらんだ ところ</h2>
+        <div class="tally"><b id="selected">0</b><span id="total"></span></div>
+        <div id="steps" class="steps" aria-hidden="true"></div>
+      </section>
+      <p id="feedback" role="status" class="feedback" hidden></p>
+      <div id="repair" class="repair" hidden></div>
+      <div class="actions"><button id="reset" class="text-button">えらびなおす</button><button id="check" class="primary">こたえあわせ <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+</main>
+<dialog id="hint-dialog" aria-labelledby="hint-title">
+  <div class="hint-head"><h2 id="hint-title">かきかたの ヒント</h2><form method="dialog"><button class="hint-close" aria-label="ヒントを とじる">×</button></form></div>
+  <div id="hint-example" class="hint-example"></div>
+  <div class="hint-nav"><button id="hint-prev">← まえ</button><span id="hint-page" aria-live="polite"></span><button id="hint-next">つぎ →</button></div>
+</dialog>
+<dialog id="attack-result" class="card attack-result" aria-labelledby="attack-result-title">
+  <div class="attack-result-head"><span id="attack-result-level" class="counter"></span><h2 id="attack-result-title"></h2><p id="attack-current"></p></div>
+  <div class="attack-records">
+    <div><h3>ベストきろく</h3><strong id="attack-best"></strong><small id="attack-best-detail"></small></div>
+    <div><h3>まえのきろく</h3><strong id="attack-previous"></strong><small id="attack-previous-detail"></small></div>
+  </div>
+  <div class="actions"><button id="attack-practice" class="text-button">れんしゅうに もどる</button><button id="attack-retry" class="primary">もういちど</button></div>
+</dialog>
+<footer>「　」 ことばの きょうしつ</footer>
+</body>
+</html>
