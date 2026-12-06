@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ec">
+<title>どうぶつえんの さんすう</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="./"><span class="logo" aria-hidden="true">🐾</span>どうぶつえんの さんすう</a><div class="grade">✦　小学1年生</div></div></header>
+<main>
+<section class="hero">
+  <div class="intro"><div class="eyebrow"><span>✿</span> どうぶつと いっしょに</div>
+  <h1>かぞえて、<br><em>さんすう！</em></h1>
+  <p>どうぶつを かぞえて、<br class="small-break">たしざん・ひきざんに ちょうせんしよう。</p>
+  <a class="start" href="#practice">もんだいを はじめる <span aria-hidden="true">↘</span></a></div>
+  <div class="hero-art" role="img" aria-label="池でのんびり過ごすカピバラ"><span class="art-label">🌿　カピバラの いけ</span></div>
+</section>
+<section id="practice" aria-labelledby="practice-title">
+  <div class="section-head"><div><div class="eyebrow"><span>✿</span> さんすう れんしゅう</div><h2 id="practice-title" tabindex="-1">どんな けいさんに なるかな？</h2></div><div class="score" id="score" aria-live="polite"></div></div>
+  <div class="modes" role="group" aria-label="あそびかた">
+    <button type="button" class="choice" id="practice-mode" aria-pressed="true">れんしゅう</button>
+    <button type="button" class="choice" id="timed-mode" aria-pressed="false">タイムアタック</button>
+    <span id="clock" role="timer" hidden></span>
+  </div>
+  <div id="timed-panel" class="exercise timed-panel" hidden>
+    <h3 id="timed-title" tabindex="-1">タイムアタック</h3>
+    <p id="timed-summary">20もん せいかいするまでの タイムを はかるよ。 1もんでも まちがえたら おわり。</p>
+    <dl class="records">
+      <div><dt>ベストきろく</dt><dd id="best-record">—</dd></div>
+      <div><dt>まえのきろく</dt><dd id="previous-record">—</dd></div>
+    </dl>
+    <button type="button" id="timed-start" class="check">スタート！</button>
+  </div>
+  <div id="exercise" class="exercise">
+    <div class="question"><div class="question-tag" id="question-tag"></div><h3 id="prompt" tabindex="-1"></h3><div id="groups" class="groups"></div></div>
+    <div class="response" id="response"><h3 id="operation-title">どっちの けいさん？</h3><div id="operations" class="compare" role="group" aria-labelledby="operation-title"></div><div id="answer" hidden><h3>こたえを えらぼう</h3><div id="compare" class="compare" hidden></div><div id="numbers" class="numbers"></div></div><button id="check" class="check" disabled>こたえあわせ <span aria-hidden="true">→</span></button><p id="feedback" aria-live="polite"></p></div>
+  </div>
+</section>
+</main>
+<footer><span>🐾</span> どうぶつえんの さんすう</footer>
+</body>
+</html>
