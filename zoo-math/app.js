@@ -6,6 +6,8 @@ const topics = [
 ];
 
 const get = (id) => document.getElementById(id);
+const roundLength = 10;
+
 function shuffledQuestions(previous) {
   const questions = topics.flatMap((topic, type) =>
     topic.pairs.map((pair) => ({ type, pair }))
@@ -17,7 +19,7 @@ function shuffledQuestions(previous) {
   if (questions[0].pair === previous) {
     [questions[0], questions[1]] = [questions[1], questions[0]];
   }
-  return questions;
+  return questions.slice(0, roundLength);
 }
 
 let questions = shuffledQuestions();
@@ -66,7 +68,7 @@ function setChoice(container, button) {
   get('feedback').className = '';
 }
 
-const recordKey = 'zoo-math-timed-records';
+const recordKey = `zoo-math-timed-records-${roundLength}`;
 let records = { best: null, latest: null };
 try {
   const saved = JSON.parse(localStorage.getItem(recordKey));
@@ -145,7 +147,7 @@ get('timed-mode').addEventListener('click', () => {
   get('exercise').hidden = true;
   get('timed-panel').hidden = false;
   get('timed-title').textContent = 'タイムアタック';
-  get('timed-summary').textContent = '20もん せいかいするまでの タイムを はかるよ。 1もんでも まちがえたら おわり。';
+  get('timed-summary').textContent = `${roundLength}もん せいかいするまでの タイムを はかるよ。 1もんでも まちがえたら おわり。`;
   showRecords(records.latest);
   get('timed-start').textContent = 'スタート！';
 });
