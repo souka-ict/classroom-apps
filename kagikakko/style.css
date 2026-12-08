@@ -55,7 +55,6 @@
 .attack-bar p{font-size:12px;font-weight:700;margin:4px 0 0;color:var(--muted)}
 .attack-bar .primary{white-space:nowrap}
 .attack-running{display:flex;align-items:center;gap:10px}
-#attack-clock{font-size:clamp(20px,4vw,28px);color:var(--deep);font-weight:900;font-variant-numeric:tabular-nums}
 #attack-quit{white-space:nowrap}
 .attack-result{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:19px;color:var(--ink)}
 .attack-result::backdrop{background:#203b32a0}
@@ -123,3 +122,14 @@
   .exercise-controls:has(.repair:not([hidden])) .actions{display:none}
   .exercise-controls .feedback{padding:6px 9px}
 }
+
+.attack-bar,.attack-result{background:#fff2f6;border-color:#ebd2dd}
+.attack-active{background:#fff5f8}
+.attack-active .exercise,.attack-active .paper{background:#fff8fa;border-color:#ebd2dd}
+.attack-bar button,.attack-result button{background:#f7dce7;color:#742b48;border:1px solid #e8bfd0;border-radius:10px;padding-inline:12px}
+.attack-bar button:hover,.attack-result button:hover{background:#f1cddd}
+.attack-result::backdrop{background:#49293688}
+.attack-result .attack-records div{background:#f9e3ec}
+.attack-result .attack-records div+div{background:#fbedf3}
+.repair-options button{grid-template-rows:auto 1fr auto}
+.repair-options .choice-number{width:20px;height:20px;background:var(--mint);color:var(--deep);font-size:12px}

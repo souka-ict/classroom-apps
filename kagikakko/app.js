@@ -66,7 +66,6 @@ let repairOrder = [];
 const attackLength = 10;
 const attackRecords = new Map();
 let attack;
-let attackInterval;
 
 function recordsForLevel() {
   if (!attackRecords.has(level)) {
@@ -87,13 +86,9 @@ function timeLabel(ms) {
   return (minutes ? minutes + 'ふん' : '') + (seconds % 60) + 'びょう';
 }
 
-function updateAttackClock() {
-  el('attack-clock').textContent = timeLabel(performance.now() - attack.started);
-}
-
 function stopAttack() {
-  clearInterval(attackInterval);
   attack = undefined;
+  document.body.classList.remove('attack-active');
 }
 
 function startAttack() {
@@ -101,8 +96,6 @@ function startAttack() {
   attack = {started: performance.now(), cleared: 0};
   question = 0;
   newQuestion();
-  updateAttackClock();
-  attackInterval = setInterval(updateAttackClock, 100);
   focusFirstCell();
 }
 
@@ -119,7 +112,8 @@ function focusFirstCell() {
 }
 
 function endAttack(clearedAll) {
-  const current = {ms: Math.floor(performance.now() - attack.started), cleared: attack.cleared};
+  const current = {cleared: attack.cleared};
+  if (clearedAll) current.ms = Math.floor(performance.now() - attack.started);
   stopAttack();
   const records = recordsForLevel();
   const previous = records.last;
@@ -133,10 +127,10 @@ function endAttack(clearedAll) {
   }
   el('attack-result-level').textContent = 'レベル ' + level + ' · タイムアタック';
   el('attack-result-title').textContent = clearedAll ? (newBest ? '10もん クリア！ ベストこうしん' : '10もん クリア！') : 'まちがえたので おしまい';
-  el('attack-current').textContent = 'こんかい　' + current.cleared + ' / 10 もん　' + timeLabel(current.ms);
-  el('attack-best').textContent = records.best ? timeLabel(records.best.ms) : '—';
+  el('attack-current').textContent = 'こんかい　' + current.cleared + ' / 10 もん' + (clearedAll ? '　' + timeLabel(current.ms) : '');
+  el('attack-best').textContent = clearedAll && records.best ? timeLabel(records.best.ms) : '—';
   el('attack-best-detail').textContent = records.best ? '10もん クリア' : '10もん クリアで きろく';
-  el('attack-previous').textContent = previous ? timeLabel(previous.ms) : '—';
+  el('attack-previous').textContent = clearedAll && previous?.cleared === attackLength ? timeLabel(previous.ms) : '—';
   el('attack-previous-detail').textContent = previous ? previous.cleared + ' / 10 もん' : 'まだ きろくが ないよ';
   el('repair').hidden = true;
   el('attack-result').showModal();
@@ -216,6 +210,7 @@ function answerId(slot) {
 }
 
 function render() {
+  document.body.classList.toggle('attack-active', Boolean(attack));
   el('counter').textContent = 'もんだい ' + question + (attack ? ' / ' + attackLength : '');
   el('attack-start').hidden = Boolean(attack);
   el('attack-running').hidden = !attack;
@@ -338,7 +333,7 @@ function offerRepair(slot, message) {
   repair.replaceChildren(title);
   const choices = document.createElement('div');
   choices.className = 'repair-options';
-  for (const option of shuffle([correct, ...others])) {
+  for (const [position, option] of shuffle([correct, ...others]).entries()) {
     const button = document.createElement('button');
     const index = rules[kind].indexOf(option) - 1;
     const picture = exampleGrid(repairPictures[kind][index]);
@@ -346,7 +341,9 @@ function offerRepair(slot, message) {
     const label = document.createElement('span');
     label.className = 'repair-option-label';
     label.textContent = option;
-    button.append(picture, label);
+    const number = repairNumber(position + 1);
+    number.classList.add('choice-number');
+    button.append(number, picture, label);
     button.onclick = () => {
       if (option !== correct) {
         if (attack) return endAttack(false);
