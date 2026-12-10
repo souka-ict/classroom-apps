@@ -26,11 +26,32 @@ button:disabled{cursor:default;opacity:.55}
 .equation{font-size:clamp(2.4rem,10vw,4.6rem);line-height:1.4;margin:.45rem 0}
 #blank{display:inline-block;min-width:1.25em;background:#fff1b8;border-radius:.24em}
 #keys{display:grid;grid-template-columns:repeat(9,1fr);gap:.35rem;margin-top:.75rem}
-#keys button{padding:.2em;font-size:1.75rem;min-height:3.75rem}
-#records{margin:1rem auto;max-width:23rem;text-align:left}
-#records div{display:flex;justify-content:space-between;gap:.5rem;padding:.6rem .85rem;border-bottom:1px solid #cee6dc}
+#keys button{padding:.2em;font-size:1.9rem;min-height:4.1rem}
+#result{padding-block:clamp(1.5rem,5vw,2.5rem)}
+#resultTitle{font-size:clamp(1.65rem,6vw,2.5rem)}
+#resultText{font-size:1.2rem}
+#records{margin:1.2rem auto;max-width:32rem;text-align:left;font-size:clamp(1rem,4.4vw,1.45rem)}
+#records div{display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.85rem .75rem;border-bottom:1px solid #cee6dc}
 #records div:first-child{background:#eff9f4;border-radius:.75rem;color:#12644e}
-#records dd{margin:0;text-align:right}
+#records dd{margin:0;text-align:right;font-size:1.15em;font-variant-numeric:tabular-nums}
+body.test-mode{background:#ffe6ef;color:#57223d}
+body.test-mode section{border-color:#efb8cf;box-shadow:0 7px 0 #f5c8da}
+body.test-mode #keys button,body.test-mode #home,body.test-mode #back{background:#fff2f7;border-color:#e7acc5}
+body.test-mode #keys button:hover{background:#fbd4e4}
+body.test-mode #retry{background:#a43163;border-color:#a43163}
+body.test-mode #records div:first-child{background:#fff0f6;color:#79264b}
+#testRules{margin:1rem auto 0;max-width:25rem;background:#fff1f6;color:#57223d;border-radius:1rem;padding:.8rem}
+#testRules h3,#testRules p{margin:0}
+#testRules ul{list-style:none;padding:0;margin:.65rem 0;display:grid;gap:.35rem;text-align:left}
+#testRules li{display:flex;align-items:center;gap:.7rem}
+#testRules strong{display:block}
+#testRules p:last-child{font-size:.95rem}
+.mark{display:inline-grid;place-items:center;flex:none;width:1em;height:1em;font-size:2.65rem;color:#b42d60}
+.mark::before{content:"";box-sizing:border-box;width:.67em;height:.67em;border:.07em solid currentColor;border-radius:50%}
+.mark[data-grade="double"]::before{box-shadow:inset 0 0 0 .07em white,inset 0 0 0 .125em currentColor}
+.mark[data-grade="flower"]::before{width:.31em;height:.31em;border:0;background:#ffc457;box-shadow:0 -.24em #ef6b9a,.21em -.12em #ef6b9a,.21em .12em #ef6b9a,0 .24em #ef6b9a,-.21em .12em #ef6b9a,-.21em -.12em #ef6b9a}
+#resultMark[hidden]{display:none}
+#resultMark:not([hidden]){display:grid;margin:.4rem auto;font-size:clamp(6rem,22vw,9rem)}
 #feedback{min-height:2em;margin:.6rem 0;color:#1c5e4b}
 details{margin:.65rem 0}
 summary{cursor:pointer;width:fit-content;margin:auto;padding:.45rem .9rem;border:2px solid #b4d8ca;border-radius:.8rem;background:#eff9f4}
@@ -51,7 +72,7 @@ button.block:disabled{opacity:1;cursor:default}
 .block.extra{background:#ffce6a}
 .block.gone{background:#f0f1f1;border:1px dashed #859590}
 .block.empty{background:#edf6f2}
-@media(max-width:480px){#keys{grid-template-columns:repeat(3,1fr);max-width:19rem;margin-inline:auto}}
+@media(max-width:480px){#keys{grid-template-columns:repeat(3,1fr);max-width:20rem;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -66,7 +87,16 @@ button.block:disabled{opacity:1;cursor:default}
 <button id="test">テストモード（10もん）</button>
 </div>
 <p>タイムアタックは、20もん せいかいするまでの じかんを はかるよ。<br>1もん まちがえると おしまい。</p>
-<p>テストは 1ぷん いないに 10もん。1もん まちがえると おしまい。</p>
+<div id="testRules">
+<h3>テストで もらえる まる</h3>
+<p>10もん ぜんぶ せいかいした とき</p>
+<ul>
+<li><span class="mark" data-grade="flower" aria-hidden="true"></span><div><strong>はなまる</strong>30びょう まで</div></li>
+<li><span class="mark" data-grade="double" aria-hidden="true"></span><div><strong>にじゅうまる</strong>30びょうを こえて、45びょう まで</div></li>
+<li><span class="mark" data-grade="single" aria-hidden="true"></span><div><strong>まる</strong>45びょうを こえて、1ぷん まで</div></li>
+</ul>
+<p>1もんでも まちがえるか、1ぷんを こえると おしまい。</p>
+</div>
 </section>
 <section id="game" hidden aria-label="もんだい">
 <div class="toolbar"><span id="progress"></span><button id="home">はじめに もどる</button></div>
@@ -94,6 +124,7 @@ button.block:disabled{opacity:1;cursor:default}
 </section>
 <section id="result" hidden>
 <h2 id="resultTitle" tabindex="-1"></h2>
+<span id="resultMark" class="mark" aria-hidden="true" hidden></span>
 <p id="resultText"></p>
 <dl id="records" hidden>
 <div><dt>タイム</dt><dd id="currentTime"></dd></div>
@@ -126,6 +157,7 @@ const keys = Array.from({length:9}, (_, i) => {
   return button;
 });
 function show(screen) {
+  document.body.classList.toggle('test-mode', mode === 'test' && screen !== 'menu');
   for (const id of ['menu','game','result']) get(id).hidden = id !== screen;
 }
 function shuffle() {
@@ -312,8 +344,13 @@ function showRecords(elapsed) {
 }
 function finish(won, elapsed = performance.now() - start) {
   clearTimeout(testTimeout);
+  const mark = get('resultMark');
+  mark.hidden = mode !== 'test' || !won;
   if (mode === 'test') {
-    get('resultTitle').textContent = won ? (elapsed <= 30000 ? '花丸' : elapsed <= 45000 ? '二重丸' : '〇') : 'ざんねん。そこまで';
+    const grade = elapsed <= 30000 ? 'flower' : elapsed <= 45000 ? 'double' : 'single';
+    mark.dataset.grade = grade;
+    const gradeNames = {flower:'はなまる', double:'にじゅうまる', single:'まる'};
+    get('resultTitle').textContent = won ? gradeNames[grade] + '！' : 'ざんねん。そこまで';
     get('resultText').textContent = (won ? 10 : question - 1) + 'もん せいかい！';
   } else {
     get('resultTitle').textContent = won ? 'おめでとう！' : 'チャレンジ おしまい';
