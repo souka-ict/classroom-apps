@@ -26,7 +26,7 @@ button:disabled{cursor:default;opacity:.55}
 .equation{font-size:clamp(2.4rem,10vw,4.6rem);line-height:1.4;margin:.45rem 0}
 #blank{display:inline-block;min-width:1.25em;background:#fff1b8;border-radius:.24em}
 #keys{display:grid;grid-template-columns:repeat(9,1fr);gap:.35rem;margin-top:.75rem}
-#keys button{padding:.2em;font-size:1.6rem}
+#keys button{padding:.2em;font-size:1.75rem;min-height:3.75rem}
 #records{margin:1rem auto;max-width:23rem;text-align:left}
 #records div{display:flex;justify-content:space-between;gap:.5rem;padding:.6rem .85rem;border-bottom:1px solid #cee6dc}
 #records div:first-child{background:#eff9f4;border-radius:.75rem;color:#12644e}
@@ -51,7 +51,7 @@ button.block:disabled{opacity:1;cursor:default}
 .block.extra{background:#ffce6a}
 .block.gone{background:#f0f1f1;border:1px dashed #859590}
 .block.empty{background:#edf6f2}
-@media(max-width:480px){#keys{grid-template-columns:repeat(3,1fr);max-width:17rem;margin-inline:auto}}
+@media(max-width:480px){#keys{grid-template-columns:repeat(3,1fr);max-width:19rem;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -63,8 +63,10 @@ button.block:disabled{opacity:1;cursor:default}
 <div class="menu">
 <button id="practice" class="primary">れんしゅう</button>
 <button id="challenge">タイムアタック（20もん）</button>
+<button id="test">テストモード（10もん）</button>
 </div>
 <p>タイムアタックは、20もん せいかいするまでの じかんを はかるよ。<br>1もん まちがえると おしまい。</p>
+<p>テストは 1ぷん いないに 10もん。1もん まちがえると おしまい。</p>
 </section>
 <section id="game" hidden aria-label="もんだい">
 <div class="toolbar"><span id="progress"></span><button id="home">はじめに もどる</button></div>
@@ -110,6 +112,8 @@ const problems = [];
 for (let a = 11; a <= 18; a++) {
   for (let b = a - 9; b <= 9; b++) problems.push([a,b]);
 }
+const testLimit = 60000;
+let testTimeout;
 let mode, deck, question, start, a, b, solved;
 const removed = new Set();
 let drag;
@@ -133,13 +137,20 @@ function shuffle() {
   return cards;
 }
 function begin(selected) {
+  clearTimeout(testTimeout);
   mode = selected;
   deck = shuffle();
   if (mode === 'practice') deck = [[13,8], ...deck.filter(([x,y]) => x !== 13 || y !== 8)];
   question = 1;
   start = performance.now();
+  if (mode === 'test') testTimeout = setTimeout(endExpiredTest, testLimit + 1);
   show('game');
   next();
+}
+function endExpiredTest() {
+  const remaining = testLimit - (performance.now() - start);
+  if (remaining < 0) finish(false);
+  else testTimeout = setTimeout(endExpiredTest, remaining + 1);
 }
 function next() {
   if (!deck.length) deck = shuffle().filter(([x,y]) => x !== a || y !== b);
@@ -147,12 +158,13 @@ function next() {
   solved = false;
   clearDrag();
   removed.clear();
-  get('progress').textContent = mode === 'challenge' ? question + ' / 20 もん' : question + ' もんめ';
+  get('progress').textContent = mode === 'practice' ? question + ' もんめ' : question + ' / ' + (mode === 'test' ? 10 : 20) + ' もん';
   get('expression').textContent = a + ' − ' + b + ' ＝';
   get('blank').textContent = '？';
   get('feedback').textContent = '';
   get('next').hidden = true;
   get('hint').open = false;
+  get('hint').hidden = mode === 'test';
   keys.forEach(button => button.disabled = false);
   renderBlocks();
   get('equation').focus();
@@ -246,15 +258,20 @@ function endDrag(event) {
 }
 function answer(value) {
   if (solved || get('game').hidden) return;
+  const elapsed = performance.now() - start;
+  if (mode === 'test' && elapsed > testLimit) {
+    finish(false, elapsed);
+    return;
+  }
   if (value !== a - b) {
-    if (mode === 'challenge') finish(false);
+    if (mode !== 'practice') finish(false);
     else get('feedback').textContent = 'もういちど かんがえてみよう。';
     return;
   }
   solved = true;
   get('blank').textContent = value;
-  if (mode === 'challenge') {
-    if (question === 20) finish(true);
+  if (mode !== 'practice') {
+    if (question === (mode === 'test' ? 10 : 20)) finish(true, elapsed);
     else { question++; next(); }
     return;
   }
@@ -263,8 +280,7 @@ function answer(value) {
   get('next').hidden = false;
   get('next').focus();
 }
-const recordsKey = 'hikizan-blocks.challenge-records';
-let records = {best:null, previous:null};
+const recordsByMode = new Map();
 function formatTime(milliseconds) {
   if (milliseconds === null) return 'まだ ないよ';
   const seconds = Math.floor(milliseconds / 1000);
@@ -272,6 +288,8 @@ function formatTime(milliseconds) {
   return (minutes ? minutes + 'ふん' : '') + (seconds % 60) + 'びょう';
 }
 function showRecords(elapsed) {
+  const recordsKey = 'hikizan-blocks.' + mode + '-records';
+  let records = recordsByMode.get(mode) ?? {best:null, previous:null};
   try {
     const saved = JSON.parse(localStorage.getItem(recordsKey));
     if (saved && [saved.best, saved.previous].every(time => Number.isFinite(time) && time >= 0)) {
@@ -282,6 +300,7 @@ function showRecords(elapsed) {
   }
   const {best, previous} = records;
   records = {best:best === null ? elapsed : Math.min(best, elapsed), previous:elapsed};
+  recordsByMode.set(mode, records);
   get('currentTime').textContent = formatTime(elapsed);
   get('bestTime').textContent = formatTime(records.best);
   get('previousTime').textContent = formatTime(previous);
@@ -291,21 +310,29 @@ function showRecords(elapsed) {
     // The result can still be shown without saving it across page loads.
   }
 }
-function finish(won) {
-  get('resultTitle').textContent = won ? 'おめでとう！' : 'チャレンジ おしまい';
-  get('resultText').textContent = won ? '20もん せいかい！' :
-    (question - 1) + 'もん せいかい。' + a + ' − ' + b + ' ＝ ' + (a - b) + ' だよ。';
+function finish(won, elapsed = performance.now() - start) {
+  clearTimeout(testTimeout);
+  if (mode === 'test') {
+    get('resultTitle').textContent = won ? (elapsed <= 30000 ? '花丸' : elapsed <= 45000 ? '二重丸' : '〇') : 'ざんねん。そこまで';
+    get('resultText').textContent = (won ? 10 : question - 1) + 'もん せいかい！';
+  } else {
+    get('resultTitle').textContent = won ? 'おめでとう！' : 'チャレンジ おしまい';
+    get('resultText').textContent = won ? '20もん せいかい！' :
+      (question - 1) + 'もん せいかい。' + a + ' − ' + b + ' ＝ ' + (a - b) + ' だよ。';
+  }
   get('records').hidden = !won;
-  if (won) showRecords(performance.now() - start);
+  if (won) showRecords(elapsed);
   show('result');
   get('resultTitle').focus();
 }
 function home() {
+  clearTimeout(testTimeout);
   show('menu');
   get('practice').focus();
 }
 get('practice').onclick = () => begin('practice');
 get('challenge').onclick = () => begin('challenge');
+get('test').onclick = () => begin('test');
 get('retry').onclick = () => begin(mode);
 get('home').onclick = get('back').onclick = home;
 get('next').onclick = () => { question++; next(); };
