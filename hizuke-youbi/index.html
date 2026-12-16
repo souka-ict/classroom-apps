@@ -1,0 +1,170 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>日づけと よう日</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#253854;background:radial-gradient(#eae4d6 1px,transparent 1.3px) 0 0/19px 19px,#fffbf0;font:bold 18px "Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif}
+header{background:white;border-bottom:2px solid #eee8da}header div,nav,footer,.row,button{display:flex;align-items:center;justify-content:center;gap:10px}header div{max-width:1060px;margin:auto;padding:17px 24px;font-size:25px;justify-content:space-between}span{display:inline-flex;align-items:center;gap:10px}svg{vertical-align:middle}
+button{font:inherit;color:inherit;cursor:pointer;background:white;border:2px solid #e2dfd6;border-radius:16px;padding:10px 22px;box-shadow:0 4px #e6dfcf;transition:.15s}button:hover{transform:translateY(-2px);border-color:#509997}button:active{transform:translateY(2px)}#mode{background:#ffda5a;border-color:#f4c448;box-shadow:0 4px #eab640;font-size:17px;border-radius:30px}
+main{max-width:910px;margin:auto;padding:28px 24px}nav{margin-bottom:42px}nav button{width:175px;border-radius:30px}nav .on{background:#148883;color:white;border-color:#148883;box-shadow:0 4px #086660}
+article{position:relative;background:white;border-radius:28px;border:2px solid #e6dfd1;box-shadow:0 7px #eee6d6,0 12px 22px #7150240c;padding:36px 20px 24px;text-align:center}
+#rings{position:absolute;top:-17px;left:9%;right:9%;display:flex;justify-content:space-between}i{width:13px;height:36px;border:2px solid #314662;border-radius:9px;background:linear-gradient(90deg,#8397ab,#fff 48%,#91a6bd);box-shadow:0 3px #263952}
+.row{min-height:290px;gap:4%}#art{width:41%;font-size:125px}#art svg{width:100%}section{width:50%}h1{font-size:clamp(42px,6vw,72px);letter-spacing:.04em;margin:0;line-height:1.35}rt{font-size:.34em;letter-spacing:.05em;color:#db5347}p{font-size:25px;margin:16px 0 23px}#sound{margin:auto;color:#087971;background:#e4f7f2;border:0;box-shadow:none;border-radius:30px;font-size:17px}
+footer{border-top:3px dotted #eae5db;margin:16px 12px 0;padding-top:20px;justify-content:space-between}footer button{padding:9px 19px}footer button:last-child,.go{background:#ec6254;color:white;border-color:#ec6254;box-shadow:0 4px #c8463e}small{font-size:17px;color:#647287}
+#list{display:grid;grid-template-columns:repeat(6,1fr);gap:13px;margin:28px 0}#list button{padding:12px 0;font-size:19px}#list .on{background:#fff0e9;border-color:#ef6959;color:#ce4138;box-shadow:0 4px #ef6959}
+#answers{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}#answers button{font-size:21px}article.quiz{min-height:390px}h2{margin:25px 0} .go{margin:16px auto}#feedback{margin:20px auto;font-size:20px}
+@media(max-width:680px){header div{font-size:18px;padding:13px 12px}#mode{padding:8px 13px;font-size:15px}header svg{width:32px}main{padding:19px 13px}nav{margin-bottom:30px}nav button{padding:8px;width:140px}.row{flex-direction:column}#art{width:190px;font-size:95px}section{width:100%}article{padding:22px 8px 15px}p{font-size:21px;margin:8px 0 13px}footer{margin:16px 4px 0;padding-top:13px}footer button{padding:8px 12px;font-size:16px}#list{grid-template-columns:repeat(4,1fr)!important;gap:10px;margin:21px 0}#list button{font-size:16px;padding:9px 0}i{width:9px;height:29px}rt{font-size:17px}#answers{flex-direction:column;margin:15px}}
+
+.quiz h2{font-size:22px;margin:18px 0 6px}
+.quiz h1{color:#253854}
+.meter{display:flex;align-items:center;gap:18px;margin:0 12px}
+progress{flex:1;min-width:20px;height:18px;accent-color:#148883}
+#answers{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0}
+#answers button{flex-direction:column;padding:13px 4px;font-size:22px;line-height:1.5;white-space:pre-line}
+kbd{font:bold 17px sans-serif;background:#eef2f6;border-radius:8px;padding:4px 9px}
+#answers button.right{background:#def8ed;border-color:#148883;color:#06635d}
+#answers button.wrong{background:#fff0ee;border-color:#e16755;color:#a83731}
+#feedback{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap;color:#53667e;font-size:16px;margin:8px auto 0;min-height:52px}
+#feedback strong{font-size:19px}
+#feedback button{margin:0}
+button:focus-visible{outline:3px solid #3568bd;outline-offset:4px}
+@media(min-width:681px){main:has(.quiz){padding-top:17px}nav:has(+.quiz){margin-bottom:31px}.quiz{padding-top:29px}#answers button{white-space:pre; font-size:clamp(17px,2.4vw,23px)}}
+@media(max-width:680px){#answers{grid-template-columns:1fr;gap:10px;margin:15px 0}#answers button{flex-direction:row;font-size:17px}.meter{gap:6px}.meter small,#mode{font-size:13px}header div{font-size:16px;padding:10px 6px;gap:3px}#mode{padding:8px}.quiz h2{font-size:18px}}
+@media(min-width:681px) and (max-height:700px){header div{padding:7px 20px}main:has(.quiz){padding:10px 20px}nav:has(+.quiz){margin-bottom:24px}nav button{padding:6px}.quiz{padding:23px 18px 13px;min-height:0!important}.quiz h2{margin:8px 0}.quiz h1{font-size:54px}#answers{margin:12px 0 17px}#answers button{padding:8px 0;gap:4px}#feedback strong{font-size:17px}}
+@media(min-width:681px){
+ main{max-width:1080px;padding:clamp(10px,2vh,22px) 20px}
+ header div{max-width:1080px;padding:clamp(6px,1.4vh,15px) 20px}
+ nav{margin-bottom:clamp(25px,4vh,40px)}
+ nav button{padding:7px 20px}
+ #answers button{font-size:clamp(17px,2.54vw,28px);line-height:1.35}
+ .quiz h1{font-size:clamp(52px,10vh,84px)}
+ .quiz h2{margin:1.5vh 0 .5vh}
+ .row{min-height:0}
+ #art{width:min(38%,37vh);font-size:min(18vh,125px)}
+ article:not(.quiz){padding:24px 16px 14px}
+ footer{margin-top:8px;padding-top:9px}
+ #list{margin:18px 0 0;gap:10px}
+ #list button{padding:6px 0}
+ section h1{font-size:min(6vw,8vh)}
+ section p{margin:8px 0;font-size:21px}
+ #feedback strong{font-size:clamp(15px,1.8vw,20px)}
+}
+@media(min-width:681px) and (max-height:740px){
+ header div{padding:5px 18px}
+ main,main:has(.quiz){padding:9px 16px}
+ nav,nav:has(+.quiz){margin-bottom:23px}
+ .quiz{padding:24px 14px 12px;min-height:0!important}
+ #answers{margin:14px 0}
+ #answers button{padding:8px 0;gap:5px}
+ #feedback button{padding:8px 14px}
+ #art{width:min(35%,32vh)}
+ #sound,footer button{padding:6px 14px}
+ #list button{padding:4px 0}
+}
+@media(min-width:681px) and (max-height:575px){
+ header div{font-size:19px;padding:3px 15px}
+ #mode,nav button{padding:4px 15px}
+ .quiz h1{font-size:44px}
+ .quiz h2{font-size:18px;margin:3px}
+ #answers button{font-size:min(2.5vw,21px);flex-direction:row}
+ #feedback{min-height:34px}
+ #art{width:25vh}
+ section p{font-size:17px;margin:2px}
+ #list{margin-top:10px;gap:7px}
+ #list button{font-size:16px}
+}
+</style>
+<header><div><span><svg width="43" height="44" viewBox="0 0 44 44"><rect x="2" y="6" width="40" height="36" rx="8" fill="#ff7868" stroke="#253854" stroke-width="2.5"/><path d="M4 17H40V34Q40 40 34 40H10Q4 40 4 34" fill="#fff"/><path d="M13 3v8M31 3v8M14 26v2M30 26v2M19 30q3 5 6 0" fill="none" stroke="#253854" stroke-width="3" stroke-linecap="round"/></svg>日づけと よう日</span><button id="mode" onclick="toggle()">✦ クイズ</button></div></header>
+<main><nav></nav><article></article><div id="list"></div></main>
+<script>
+const $=s=>document.querySelector(s),split=s=>s.split('|')
+const names=split('一月一日|二月二日|三月三日|四月四日|五月五日|六月六日|七月七日|八月八日|九月九日|十月十日|十一月十一日|十二月二十日|日よう日|月よう日|火よう日|水よう日|木よう日|金よう日|土よう日')
+const reads=split('いちがつ ついたち|にがつ ふつか|さんがつ みっか|しがつ よっか|ごがつ いつか|ろくがつ むいか|しちがつ なのか|はちがつ ようか|くがつ ここのか|じゅうがつ とおか|じゅういちがつ じゅういちにち|じゅうにがつ はつか|にちようび|げつようび|かようび|すいようび|もくようび|きんようび|どようび')
+const phrases=split('お正月。|みんなで　こたつ。|ももの　花。|さくらの　花見。|こいのぼり。|わかばの　こみち。|天の川。|なつ休み。|虫の　こえ。|ハイキング。|ロープウェーにも　のりたいな。|おちばひろい。|はやく　こい　こい　お正月。|お日さま　大すき、|月が　でた　でた、|火の　ようじんだ、|ホースで　水まき、|くりの　木　見つけた、|お金を　だいじに、|土あそび　する、')
+phrases[9]+='<br>'+phrases.splice(10,1)[0]
+const pic=`<svg viewBox="0 0 340 270"><defs><g id="flower" fill="#fa8277"><circle cy="-10" r="8"/><circle cx="10" cy="-3" r="8"/><circle cx="-10" cy="-3" r="8"/><circle cx="6" cy="9" r="8"/><circle cx="-6" cy="9" r="8"/><circle r="5" fill="#ffe586"/></g></defs>
+<circle cx="165" cy="138" r="122" fill="#fff4cf"/><circle cx="104" cy="95" r="53" fill="#ff7965"/>
+<path d="M12 170Q72 140 124 83Q131 76 158 83Q202 131 264 170" fill="#80bceb"/><path d="M87 119L124 83Q131 76 158 83L193 117L165 108L153 122L135 104L112 122L115 109" fill="white"/>
+<path d="M20 105h62m-38-10h23m174-28h76m-57-10h31" stroke="#f9cf75" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="177" cy="241" rx="124" ry="13" fill="#efe4ca"/>
+<path d="M136 186h115l-8 54h-98" fill="#eaa052"/><circle cx="194" cy="216" r="12" fill="#ac5932"/><path d="M111 174h166v20H111" fill="#ffc36c"/><path d="M120 174l74 30 74-30" fill="#ed5743"/>
+<g fill="#fffefa" stroke="#e4d6bc" stroke-width="3"><rect x="123" y="125" width="142" height="55" rx="28"/><rect x="145" y="88" width="98" height="44" rx="22"/></g>
+<ellipse cx="194" cy="74" rx="24" ry="19" fill="#ff9424"/><path d="M193 57Q202 32 229 44Q219 62 193 57" fill="#439c64"/>
+<g fill="#353846"><circle cx="173" cy="151" r="4"/><circle cx="215" cy="151" r="4"/></g><path d="M188 154q6 9 12 0" fill="none" stroke="#413843" stroke-width="3" stroke-linecap="round"/><path d="M155 158h8m62 0h8" stroke="#ffb3a0" stroke-width="7" stroke-linecap="round"/>
+<use href="#flower" x="73" y="206"/><use href="#flower" x="289" y="219"/><use href="#flower" x="269" y="106"/><path fill="#ffbb30" d="M50 34l4 12 11 4-11 4-4 12-4-12-11-4 11-4zM301 137l4 12 11 4-11 4-4 12-4-12-11-4 11-4z"/></svg>`
+let day=false,n=0,quiz=true,q,score,locked
+const pool=()=>Array.from({length:day?7:12},(_,i)=>i+(day?12:0))
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toggle(){quiz=!quiz;start(day)}
+
+const traps=split('いちにち ひとひ|ににち ふつにち|さんにち みつか|よんにち ようか|ごにち いつつか|ろくにち むっか|しちにち ここのか|はちにち よっか|きゅうにち なのか|じゅうにち とおにち|じゅういちか じゅうついたち|にじゅうにち はつにち|ひようび にちようにち|つきようび げつようにち|ひようび かようにち|みずようび すいようにち|きようび もくようにち|かねようび きんようにち|つちようび どようにち')
+const months={3:'よんがつ',6:'しちげつ',8:'きゅうがつ',9:'じゅうげつ',10:'じゅういちげつ',11:'じゅうにげつ'}
+let total,missed,choices
+function options(i){
+ const [a,b]=traps[i].split(' ')
+ if(i>=12)return shuffle([reads[i],a,b])
+ const [m,d]=reads[i].split(' ')
+ return shuffle([reads[i],m+' '+a,months[i]?months[i]+' '+d:m+' '+b])
+}
+function start(d,items){
+ day=d
+ q=items?shuffle([...items]):pool()
+ if(!items && quiz)q=[q[0],...shuffle(q.slice(1))]
+ total=q.length;score=0;missed=[]
+ show(q[0])
+}
+function show(i){
+window.speechSynthesis?.cancel();n=i;locked=false;window.scrollTo(0,0)
+$('#mode').innerHTML=quiz?'よみかたカード':'✦ クイズ'
+$('nav').innerHTML=['日づけ','よう日'].map((t,j)=>`<button class="${day==j?'on':''}" onclick="if(day!=${!!j})start(${!!j})"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">${j?'<circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>':'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18M8 16h1m5 0h1"/>'}</svg>${t}</button>`).join('')
+const a=$('article'),l=$('#list'),ids=pool(),k=ids.indexOf(n)
+a.className=quiz?'quiz':''
+a.innerHTML='<div id="rings">'+ '<i></i>'.repeat(10)+'</div>'
+l.innerHTML=''
+if(quiz){
+
+if(!q.length){
+ a.innerHTML+=`<h1>🏆</h1><h2>${total}もん ちゅう ${score}もん せいかい！</h2>
+ ${missed.length?'<button class="go" onclick="start(day,missed)">まちがえた '+missed.length+'もんに もういちど</button>':'ぜんぶ できたね！'}
+ <button style="margin:20px auto" onclick="start(day)">はじめから</button>`
+ return
+}
+choices=options(n)
+a.innerHTML+=`<div class="meter"><small>${total-q.length+1} / ${total} もん</small><progress value="${total-q.length}" max="${total}"></progress><small>★ ${score} せいかい</small></div>
+<h2>なんて よむかな？</h2>
+<h1>${names[n]}</h1>
+<div id="answers">${choices.map((x,j)=>`<button onclick="answer(${j})"><kbd>${j+1}</kbd>${x.replace(' ','\n')}</button>`).join('')}</div>
+<div id="feedback" aria-live="polite">クリック または キーボードの 1・2・3 で えらぼう</div>`
+return}
+a.innerHTML+=`<div class="row"><div id="art">${n?split('|🍊|🌸|🌸|🎏|🌿|🌌|🌻|🦗|🚡|🍁|⛄|☀️|🌙|🔥|💧|🌳|🪙|🏖️')[n]:pic}</div><section><h1 style="${n==10?'font-size:clamp(36px,4vw,54px)':''}"><ruby>${names[n]}<rt>${reads[n]}</rt></ruby></h1><p style="${n==9?'font-size:19px':''}">${day?phrases[n]+"<br>"+names[n]+(n===18?"だ。":"。"):([1,2,3,4,5,6,7,9].includes(n)?"は　":"")+phrases[n]}</p><button id="sound" onclick="speak()"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M2 8h5l6-5v18l-6-5H2"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>きいてみる</button></section></div><footer><button onclick="show(${ids.at(k-1)})">‹　まえ</button><small>${k+1}　/　${ids.length}</small><button onclick="show(${ids[(k+1)%ids.length]})">つぎ　›</button></footer>`
+l.style.gridTemplateColumns='repeat('+(day?7:6)+',1fr)'
+l.innerHTML=ids.map(x=>`<button class="${n===x?'on':''}" onclick="show(${x})">${day?names[x][0]+'よう':(x+1)+'月'}</button>`).join('')
+}
+
+function answer(j){
+ if(locked)return
+ locked=true
+ const ok=choices[j]===reads[n]
+ if(ok)score++;else missed.push(n)
+ document.querySelectorAll('#answers button').forEach((el,k)=>{
+  el.disabled=true
+  if(choices[k]===reads[n]){el.className='right';el.firstChild.textContent='○'}
+  else if(k===j){el.className='wrong';el.firstChild.textContent='×'}
+ })
+ q.shift()
+ $('progress').value=total-q.length
+ $('.meter small:last-child').textContent='★ '+score+' せいかい'
+ $('#feedback').innerHTML=`<strong>${ok?'せいかい！':'おしい！'}　${names[n]} は「${reads[n]}」</strong>
+ <button class="go" onclick="show(q[0])">${q.length?'つぎへ':'けっか'}　↵ Enter</button>`
+ $('#feedback button').focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{
+ if(!quiz||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
+ if(e.repeat && (e.key==='Enter'||/^[123]$/.test(e.key))){e.preventDefault();return}
+ if($('#answers')&&!locked&&/^[123]$/.test(e.key))answer(Number(e.key)-1)
+})
+function speak(){
+let b=$('#sound'),fail=()=>b.textContent='音声が つかえません'
+if(!window.speechSynthesis)return fail()
+speechSynthesis.cancel()
+let s=new SpeechSynthesisUtterance((day?'':reads[n]+'、')+phrases[n].replace('<br>','').replace('天の川','あまのがわ').replace('お日','おひ').replace('火の','ひの')+(day?reads[n]+(n===18?'だ':''):''))
+s.lang='ja-JP';s.rate=.8;s.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))fail()};speechSynthesis.speak(s)}
+start(false)
+</script></html>
