@@ -1,0 +1,134 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>わくわく！からだランド</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;color:#294967;background:linear-gradient(#86dcff,#e3fbff 74%);min-height:100vh;font:bold 18px "M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+body:before,body:after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 66% 25% at 80% 106%,#87d86c 99%,transparent),radial-gradient(ellipse 65% 26% at 18% 101%,#b5eb79 99%,transparent),radial-gradient(ellipse 19% 6% at 5% 30%,white 99%,transparent),radial-gradient(ellipse 16% 5% at 99% 17%,white 99%,transparent)}
+body:after{background:radial-gradient(white 2px,transparent 3px) 0 0/63px 63px;opacity:.34}
+header{display:flex;justify-content:space-between;padding:16px 3%;align-items:center}button{color:inherit;cursor:pointer;font:inherit;border:none;border-radius:30px;padding:11px 19px;background:white;box-shadow:0 5px #28699936;margin:4px;transition:.15s}button:hover{transform:translateY(-3px)}button:active{transform:translateY(2px)}button:focus-visible{outline:4px solid #374eff}
+h1{margin:0;font-size:clamp(42px,6vw,82px);letter-spacing:.03em;line-height:1.2;paint-order:stroke fill;-webkit-text-stroke:.15em white;filter:drop-shadow(0 6px #358cc45c)}small{display:block;font-size:.45em;color:#ff7455;letter-spacing:.12em}h1 span{display:inline-block;transform:rotate(-6deg)}h1 span:nth-child(odd){transform:rotate(5deg)}
+main{max-width:1220px;margin:auto;padding:0 2% 24px}.games{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:24px 0 32px}.card{border:6px solid white;border-radius:29px;background:var(--c);padding:0;margin:0;overflow:hidden;box-shadow:0 7px #33618832,0 12px 20px #2065971c}.card svg{display:block;width:100%}.card b{display:block;background:white;padding:12px 0 7px;font-size:clamp(16px,1.65vw,22px)}.card i{display:block;font-style:normal;font-size:15px;color:#50718b;margin-top:6px}.panel{background:#fffe;border-radius:32px;padding:18px;margin:auto;max-width:850px;box-shadow:0 8px #317fa632}.on,.go{background:#087fa5;color:white}.go{background:#fa604e;font-size:24px;padding:13px 32px;box-shadow:0 5px #d34439}h2,p{margin:12px auto}.panel button:not(.go){border:2px solid #b5e3ef;box-shadow:none}.pet{font-size:29px;padding:5px 11px}
+#stage{position:relative;margin:auto;width:min(95vw,104vh,880px);aspect-ratio:4/3;overflow:hidden;border:6px solid white;border-radius:28px;background:#75cde4}video,canvas{position:absolute;inset:0;width:100%;height:100%}video{transform:scaleX(-1);object-fit:fill}canvas{touch-action:none}#hud{background:white;border-radius:24px;padding:10px;margin-bottom:8px;display:inline-block}#msg{color:#ad3030}header:has(+main #stage){padding:3px 2%}body:has(#stage) #stage{width:min(94vw,calc((100vh - 155px)*1.33),900px)}
+@media(max-width:900px){.games{grid-template-columns:repeat(3,1fr)}header button{font-size:15px;padding:9px}.card svg{max-height:175px}}@media(max-width:550px){.games{grid-template-columns:repeat(2,1fr)}body{font-size:16px}header button{padding:7px;font-size:13px}}
+</style>
+<header><button id=back onclick="home()">🏠 もどる</button><div><button id=sound onclick="mute=!mute;this.innerText=mute?'🔇 おと なし':'🔊 おと あり';ding()">🔊 おと あり</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>alert('おおきく できません'))">⛶ おおきく</button></div></header><main id=m></main>
+<script>
+const names=['くだものキャッチ','ぴょんぴょんぼうけん','おほしさまタッチ','まねっこポーズ','モンスターたいじ'],moves=['ひだり・みぎ','うえ・した','てを のばす','りょうてを つかう','パンチ・よける'],pets=['🐰','🐻','🐱','🐶','🐼','🦊','🦄'],colors=['#ffafa0','#ffd86a','#99d5ff','#a4edc7','#cdb6ff'],fur=['#fffcf5','#cb8050','#ffa945','#fff4dc','#fff'],levels=['かんたん','ふつう','むずかしい','めいじん'],keys=['←','→','↑','↓','Q','E','Z','C'],points=[[110,240],[530,240],[320,85],[320,395],[115,100],[525,100],[115,382],[525,382]]
+let g=0,d=0,duration=30,pet=0,seat=false,mute=false,duel=false,first=null,stream,run=0,ac,unlocked=false
+function ding(){if(mute)return;ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=820;v.gain.value=.08;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}
+function art(i){
+let f=fur[i],dark='#47354a',ears=['<ellipse rx="14" ry="40" cy="45"/>','<circle r="19" cy="66"/>','<path d="M-17 92L-14 42Q-12 37 18 62Z"/>','<ellipse rx="17" ry="35" cy="82" fill="#ac623c"/>','<circle r="20" cy="65" fill="#373449"/>'][i]
+return `<svg viewBox="0 0 200 190"><ellipse cx="100" cy="177" rx="61" ry="7" fill="#422950" opacity=".13"/><g transform="rotate(${i%2?7:-6} 100 115)" fill="${f}" stroke="${dark}" stroke-width="3.5" stroke-linejoin="round">
+<rect x="65" y="112" width="70" height="61" rx="28" fill="${['#ff545b','#24b4ac','#5076ed','#ff815c','#9754e5'][i]}"/>
+${[-1,1].map(s=>`<g transform="translate(100) scale(${s} 1)"><ellipse cx="26" cy="165" rx="16" ry="13"/><ellipse cx="39" cy="131" rx="23" ry="12" transform="rotate(-35 39 131)"/><g transform="translate(37) rotate(14 0 70)">${ears}</g></g>`).join('')}
+<rect x="45" y="51" width="110" height="86" rx="42"/>
+${[78,122].map(x=>`<ellipse cx="${x}" cy="94" rx="${i==4?14:5}" ry="${i==4?17:7}" fill="#362b39" stroke="none"/><circle cx="${x-1}" cy="91" r="2" fill="white" stroke="none"/><ellipse cx="${x<100?65:135}" cy="108" rx="9" ry="5" fill="#ff9797" stroke="none"/>`).join('')}
+<path d="M91 106Q100 111 109 106Q100 129 91 106" fill="#ff757a"/><ellipse cx="100" cy="100" rx="3" ry="2" fill="${dark}"/></g><text x="5" y="50" font-size="36">${['🍎','🥕','⭐','🌼','👾'][i]}</text><text x="154" y="66" font-size="31">✨</text><text x="11" y="160" font-size="23">✦</text></svg>`}
+function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;onkeydown=onkeyup=null}
+function home(){stop();back.style.visibility='hidden';m.innerHTML=`<h1><small>わくわく！</small>${[...'からだランド'].map((a,i)=>'<span style="color:'+['#f95660','#ff9917','#16b99b','#4589ed','#ab66e5','#ff628c'][i]+'">'+a+'</span>').join('')}</h1><p style="margin-top:28px">ゲームを えらんでね！</p><div class=games>${names.map((n,i)=>`<button class=card style="--c:${colors[i]}" onclick="g=${i};setup()">${art(i)}<b>${n}<i>${moves[i]}　▶</i></b></button>`).join('')}</div><button onclick="help()">📖 あそびかた</button><button onclick="records()">🏆 きろく</button>`}
+function panel(html){stop();back.style.visibility='visible';m.innerHTML='<div class=panel>'+html+'</div>'}
+function help(){panel('<h2>あそびかた</h2><p>① ゲームと どうぶつを えらぼう</p><p>② まわりを あけて、カメラを ゆるしてね</p><p>③ まんなかに うつって、わっかの なかで てや からだを うごかそう！</p><p>カメラが なくても、キーや タッチで あそべるよ。</p><p>カメラの えは ほぞんも そうしんも しないよ。</p><button onclick="home()">ゲームを えらぶ</button>')}
+let scores={}
+try{scores=JSON.parse(localStorage.karada||'{}')}catch{}
+function records(){panel('<h2>この パソコンの きろく</h2>'+names.map((n,i)=>'<p>'+n+'　'+Math.max(0,...Object.keys(scores).filter(k=>k.startsWith(i+'-')).map(k=>scores[k]))+' てん</p>').join('')+'<p>5れんぞくで 🦄 が なかまに なるよ！</p><button onclick="home()">もどる</button>')}
+function choice(label,items,val,k){return '<div>'+label+' '+items.map((a,i)=>`<button class="${i==val?'on':''} ${k=='pet'?'pet':''}" onclick="${k}=${i};setup()">${a}</button>`).join('')+'</div>'}
+function setup(){first=null;panel(`<h2>${names[g]}</h2>${choice('',pets.slice(0,scores.unicorn?7:6),pet,'pet')}${choice('つよさ',levels,d,'d')}${choice('じかん',['30びょう','60びょう','90びょう'],duration/30-1,'ti')}${choice('', ['たって','すわって'],+seat,'seat')}${choice('', ['ひとり','ふたりで こうたい'],+duel,'duel')}
+<p>${['くだものの したの わっかで うごこう！ 💣 は はんたいへ','↑ で のびる　↓ で ちぢむ！ とばなくても OK','⭐ の ところで てを ふろう！','おてほんと おなじ ところで てを ふろう！','👾 に やさしく パンチ！ 🔥 は はんたいへ'][g]}</p>
+<p>まわりに ひとや ものは ないかな？<br>パソコンから はなれて、むりせず あそぼう。</p><button class=go onclick="start(true)">📷 カメラで あそぶ</button><button onclick="start(false)">キー・タッチ</button><div id=msg></div><p style="font-size:14px">カメラの えは ほぞんも そうしんも しないよ</p>`)}
+Object.defineProperty(window,'ti',{set:i=>duration=30*(i+1)})
+async function start(cam){
+stop();let id=run
+if(cam)try{
+if(window.msg)msg.textContent='カメラを ゆるしてね'
+let s=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false})
+if(run!=id){s.getTracks().forEach(t=>t.stop());return}stream=s
+}catch{if(id==run){setup();msg.textContent='カメラが つかえないよ。せんせいに きくか、キーで あそぼう。'}return}
+if(id!=run)return
+back.style.visibility='visible'
+m.innerHTML='<div id=hud></div><div id=stage><video autoplay muted playsinline></video><canvas width=640 height=480></canvas></div>'
+let v=m.querySelector('video'),c=m.querySelector('canvas'),x=c.getContext('2d'),buf=document.createElement('canvas')
+buf.width=80;buf.height=60
+let b=buf.getContext('2d',{willReadFrequently:true}),prev,last=0,hits={},pos=points.map(([a,h])=>seat?[320+(a-320)*.69,240+(h-240)*.67]:[a,h])
+if(cam)v.srcObject=stream
+function hit(i){hits[i]=performance.now()}
+onkeydown=e=>{let i=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyQ','KeyE','KeyZ','KeyC'].indexOf(e.code);if(i>=0){e.preventDefault();if(!e.repeat)hit(i)}}
+c.onpointerdown=e=>{let r=c.getBoundingClientRect();targets.forEach(i=>{if(Math.hypot((e.clientX-r.left)*640/r.width-pos[i][0],(e.clientY-r.top)*480/r.height-pos[i][1])<radius+10)hit(i)})}
+let radius=[69,59,52,46][d],score=0,combo=0,best=0,begin=0,round=0,delay=0,targets=[],good=[],bad=false,avatar=[320,300],effect='',old=-1,limit=[3800,2900,2200,1650][d],key=[g,d,duration,+seat,+cam].join('-')
+function sense(t){
+if(!cam||t-last<66)return
+last=t;b.setTransform(-1,0,0,1,80,0);b.drawImage(v,0,0,80,60)
+let data=b.getImageData(0,0,80,60).data
+if(prev)for(let i of targets){
+let [a,h]=pos[i],count=0,total=0
+for(let j=Math.floor((h-radius)/8);j<=(h+radius)/8;j++)for(let k=Math.floor((a-radius)/8);k<=(a+radius)/8;k++){
+if((8*k-a)**2+(8*j-h)**2>radius**2)continue
+let q=4*(j*80+k);total++;if(Math.abs(data[q]-prev[q])+Math.abs(data[q+1]-prev[q+1])+Math.abs(data[q+2]-prev[q+2])>85)count++
+}
+if(count>total*.105)hits[i]=t
+}
+prev=data
+}
+function next(t){
+round=t;delay=0;hits={};bad=(g==0||g==4)&&Math.random()<(g==4?.36:.18)
+let pool=[[0,1],[2,3],[4,5,6,7,0,1,2,3],[4,5,6,7],[0,1]][g],a
+do{a=pool[Math.floor(Math.random()*pool.length)]}while(a==old&&pool.length>2)
+old=a;good=[a]
+if(g==3&&(d>0||Math.random()<.5))good.push(d<2?a^1:([1,3][Math.floor(Math.random()*2)]^a))
+targets=g==0||g==4?[0,1]:good
+}
+function label(s,a,h,size,color='white'){
+x.font='900 '+size+'px sans-serif';x.lineWidth=5;x.strokeStyle='#244365';x.textAlign='center';x.textBaseline='middle';x.strokeText(s,a,h);x.fillStyle=color;x.fillText(s,a,h)}
+function end(){
+stop();let record=score>(scores[key]||0);scores[key]=Math.max(score,scores[key]||0);if(best>=5)scores.unicorn=1
+try{localStorage.karada=JSON.stringify(scores)}catch{}
+let vs=duel&&first!==null,swap=duel&&!vs
+if(swap)first=score
+panel(`<h2>${best>=8?'🥇':best>=5?'🥈':best>=2?'🥉':'🌼'} よく がんばったね！</h2><h1>${score}てん</h1><p>${best} れんぞく！ ${best>=5?'🦄 なかまに なったよ！':''}</p><p>この せっていの ベスト　${scores[key]} てん ${record?'🎉':''}</p>
+<p>${vs?'① '+first+' てん　② '+score+' てん　'+(first==score?'ひきわけ！':(first>score?'①':'②')+' の かち！'):''}</p><button class=go onclick="if(${vs})first=null;start(${cam})">${swap?'こうたい！ ふたりめへ':'もういっかい'}</button><button onclick="setup()">せってい</button><button onclick="home()">おしまい</button>`)
+}
+function frame(t){
+if(run!=id)return
+if(cam&&(stream.getVideoTracks()[0].readyState=='ended'||v.error)){setup();msg.textContent='カメラが とまったよ';return}
+if(cam&&v.readyState<2){hud.textContent='カメラの じゅんびちゅう';requestAnimationFrame(frame);return}
+if(!begin)begin=t+3500
+let left=duration-(t-begin)/1000
+if(left<=0)return end()
+requestAnimationFrame(frame)
+hud.textContent=(duel?(first===null?'① ':'② '):'')+'⏱ '+Math.min(duration,Math.ceil(left))+'びょう　⭐ '+score+'てん　🔥 '+combo+'れんぞく'
+x.clearRect(0,0,640,480);x.fillStyle=cam?'#10284344':'#68bfda';x.fillRect(0,0,640,480)
+if(t<begin){label(cam?'まんなかに うつろう！':'わっかの キーを おそう！',320,140,32);label(Math.ceil((begin-t)/1000),320,245,84);label(moves[g],320,355,28);return}
+if(!round||delay&&t>=delay)next(t)
+if(delay){
+let progress=1-(delay-t)/480
+if(combo)for(let j=0;j<25;j++){
+x.fillStyle=['#ff7185','#ffeb55','#52ffba'][j%3]
+x.fillRect((j*131)%640,(j*67+progress*280)%480,9,14)}
+label(pets[pet],320+(avatar[0]-320)*Math.min(1,progress*4),265+(avatar[1]-265)*Math.min(1,progress*4),82);label(effect,320,205,39,'#ffeb72');return}
+sense(t)
+let p=(t-round)/limit,a=good[0],obj=['🍎',a==2?'🪵':'🦇','⭐','🖐️','👾'][g],dest=bad?a^1:a
+if(bad)obj=g?'🔥':'💣'
+let instruction=bad?'はんたいへ！':['キャッチ！',a==2?'のびて！':'ちぢんで！','タッチ！','まねしてね！','パンチ！'][g]
+label(instruction,320,g==1?214:a==2?198:42,29)
+x.fillStyle='#ffdd49';x.fillRect(0,0,640*(1-p),9)
+if(g==3){
+x.strokeStyle='white';x.lineWidth=13;x.lineCap='round'
+for(let i of good){x.beginPath();x.moveTo(320,248);x.lineTo(320+(pos[i][0]-320)*.34,248+(pos[i][1]-240)*.41);x.stroke()}
+}
+label(pets[pet],320,g==3?224:g==1?296:278,g==1?45:65)
+for(let i of targets){
+let [u,w]=pos[i],active=t-hits[i]<450
+x.beginPath();x.arc(u,w,radius+3*Math.sin(t/160),0,7);x.fillStyle=active?'#41ed89bb':bad&&i==dest?'#ff5544aa':'#ffffff66';x.fill();x.strokeStyle=active?'#48ff84':bad&&i==dest?'#ff7662':'white';x.lineWidth=6;x.stroke()
+if(i==dest||g==3)label(obj,u,g==0?w*(.22+.78*p):w-9,45)
+else if(bad)label('⬅➡'[i],u,w-7,36)
+label(cam?(active?'✓':'') :keys[i],u,w+radius*.62,23)
+}
+if(t-round<280)return
+let yes=good.every(i=>t-hits[i]<550),wrong=bad&&t-hits[dest]<300&&!yes
+if(yes||wrong||p>=1){
+if(yes){combo++;best=Math.max(best,combo);let n=10+Math.min(10,combo-1)*2;score+=n;effect='✨ +'+n+' ✨';avatar=pos[a];ding()}
+else{combo=0;effect='つぎ いこう！';avatar=[320,315]}
+delay=t+480
+}
+}
+requestAnimationFrame(frame)
+}
+home()
+</script></html>
