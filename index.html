@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7e6">
+<title>そうか！ICT きょうしつアプリ</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    font-weight: 700;
+    color: #33475b;
+    background:
+      radial-gradient(circle at 8% 6%, #ffe9b8 0 6%, transparent 22%),
+      radial-gradient(circle at 94% 12%, #ffd6e7 0 6%, transparent 22%),
+      linear-gradient(180deg, #fff7e6, #fdfdf8 60%);
+    min-height: 100vh;
+  }
+  header { text-align: center; padding: clamp(28px, 6vw, 56px) 16px 8px; }
+  header .badge {
+    display: inline-block; background: #fff; border: 2px solid #f2d492;
+    border-radius: 999px; padding: 6px 18px; font-size: clamp(14px, 2.4vw, 18px);
+    color: #a06a12; letter-spacing: .08em;
+  }
+  h1 { font-size: clamp(34px, 8vw, 64px); margin: 14px 0 6px; line-height: 1.25; color: #2c4a63; }
+  h1 .accent { color: #e2703a; }
+  header p { font-size: clamp(16px, 3vw, 22px); margin: 0; color: #5b7186; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+  h2 {
+    font-size: clamp(22px, 4.5vw, 32px); margin: 36px 4px 16px; color: #2c4a63;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2::after { content: ""; flex: 1; border-top: 4px dotted #e8d9b8; border-radius: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit; background: #fff;
+    border: 3px solid var(--edge); border-radius: 26px; padding: 22px 20px 18px;
+    box-shadow: 0 7px 0 var(--shadow); transition: transform .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover, a.card:focus-visible { transform: translateY(-4px); box-shadow: 0 11px 0 var(--shadow); outline: none; }
+  a.card:active { transform: translateY(2px); box-shadow: 0 4px 0 var(--shadow); }
+  .icon { font-size: 52px; line-height: 1; display: block; margin-bottom: 12px; }
+  .name { font-size: clamp(21px, 4vw, 26px); line-height: 1.35; display: block; color: #2c4a63; }
+  .desc { display: block; margin-top: 8px; font-size: 16px; font-weight: 600; color: #61788d; line-height: 1.6; }
+  .tag {
+    display: inline-block; margin-top: 14px; background: var(--fill); color: var(--deep);
+    border-radius: 999px; padding: 4px 14px; font-size: 14px;
+  }
+  footer { text-align: center; padding: 0 16px 44px; color: #7d92a7; font-size: 15px; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">そうか！ICT</span>
+  <h1>きょうしつ<span class="accent">アプリ</span></h1>
+  <p>あそびたい アプリを えらんでね！</p>
+</header>
+<main>
+  <h2>📚 こくご</h2>
+  <div class="grid">
+    <a class="card" href="./kagikakko/" style="--edge:#f3b8c6;--shadow:#f6d3dc;--fill:#ffe9ef;--deep:#a63a55">
+      <span class="icon" aria-hidden="true">「」</span>
+      <span class="name">かぎかっこ たんけん</span>
+      <span class="desc">「 」の つかいかたを、マス目で れんしゅうしよう。</span>
+      <span class="tag">小1 こくご</span>
+    </a>
+    <a class="card" href="./hizuke-youbi/" style="--edge:#f6cf8b;--shadow:#f3e0b8;--fill:#fff2d9;--deep:#96690f">
+      <span class="icon" aria-hidden="true">📅</span>
+      <span class="name">日づけと よう日</span>
+      <span class="desc">ついたち、ふつか… 日づけと よう日の よみかたを おぼえよう。</span>
+      <span class="tag">よみかた・クイズ</span>
+    </a>
+    <a class="card" href="./shiritori/" style="--edge:#a9d8b4;--shadow:#cdebd4;--fill:#e4f6e9;--deep:#2f6b45">
+      <span class="icon" aria-hidden="true">🌳</span>
+      <span class="name">ことばのもり｜しりとり</span>
+      <span class="desc">ことばの さいごの もじで つないでいこう！</span>
+      <span class="tag">ことばあそび</span>
+    </a>
+    <a class="card" href="./sakubun-note/" style="--edge:#a8c8e0;--shadow:#c9dfef;--fill:#e6f2fa;--deep:#2f638c">
+      <span class="icon" aria-hidden="true">✏️</span>
+      <span class="name">さくぶんノート</span>
+      <span class="desc">マス目に もじを えらんで、たてがきの さくぶんを かこう。</span>
+      <span class="tag">さくぶん</span>
+    </a>
+  </div>
+
+  <h2>🔢 さんすう</h2>
+  <div class="grid">
+    <a class="card" href="./zoo-math/" style="--edge:#b5d99a;--shadow:#d3ecc0;--fill:#eef8e2;--deep:#4c7429">
+      <span class="icon" aria-hidden="true">🐾</span>
+      <span class="name">どうぶつえんの さんすう</span>
+      <span class="desc">どうぶつを かぞえて、たしざん・ひきざんに ちょうせんしよう。</span>
+      <span class="tag">小学1年生</span>
+    </a>
+    <a class="card" href="./hikizan-blocks/" style="--edge:#8fcbb8;--shadow:#bfe6da;--fill:#e2f4ee;--deep:#1e6b57">
+      <span class="icon" aria-hidden="true">🧱</span>
+      <span class="name">10から ひこう！</span>
+      <span class="desc">くりさがりの ある ひきざん。10の まとまりから ひいてみよう。</span>
+      <span class="tag">ひきざん</span>
+    </a>
+  </div>
+
+  <h2>🤸 からだ・じかん</h2>
+  <div class="grid">
+    <a class="card" href="./karada-land/" style="--edge:#f2a9a0;--shadow:#f8cdc6;--fill:#ffe9e5;--deep:#a63e31">
+      <span class="icon" aria-hidden="true">🎈</span>
+      <span class="name">わくわく！からだランド</span>
+      <span class="desc">カメラや キーで からだを うごかして あそぶ ゲームだよ。</span>
+      <span class="tag">うんどうあそび</span>
+    </a>
+    <a class="card" href="./wakuwaku-timer/" style="--edge:#c3a6e8;--shadow:#ddd0f4;--fill:#f0e8fb;--deep:#5d4391">
+      <span class="icon" aria-hidden="true">⏱️</span>
+      <span class="name">わくわく 4ぷんタイマー</span>
+      <span class="desc">4ぷんで どこまで すすめるかな？ ランクが かわる タイマー。</span>
+      <span class="tag">タイマー</span>
+    </a>
+  </div>
+</main>
+<footer>そうか！ICT きょうしつアプリ</footer>
+</body>
+</html>
