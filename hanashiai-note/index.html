@@ -15,9 +15,15 @@ textarea{display:block;font:inherit;font-weight:500;color:inherit;background:rep
 #talk details{margin-top:10px;font-size:16px}#child #check{font-size:18px}#child textarea{height:116px}
 #child section{padding:16px}#child #join{padding:8px 12px}#child #speechStatus{margin:12px 0}
 @media(max-width:540px){#child h2{font-size:17px}#child h2 span{width:27px;height:27px;margin-right:5px}#child #groups button{font-size:18px}#child{font-size:18px}}
+#extra{margin:14px 0 0;padding:12px;background:#fff4cc;border-radius:16px}#extra p{margin:0 0 8px;font-size:18px}#extra button{width:100%;padding:8px;font-size:18px}#ideaStart{background:#ffd252;color:#503405;box-shadow:0 4px #ce951f}#ideaBox{margin-top:14px}#ideaBox #omit{width:auto;margin-top:10px;font-size:16px}#child #idea{height:82px}.ideaNote{background:#fff8da;color:#503405;border-radius:12px;padding:12px}
 </style><main><header><h1><svg width="64" height="55" viewBox="0 0 72 60" aria-hidden="true"><path fill="#ffb932" d="M28 21Q28 12 40 12H58Q70 12 70 25V39Q70 48 60 48L63 58 46 48H39Q28 48 28 37Z"/><path fill="#475ad7" d="M2 16Q2 2 17 2H35Q49 2 49 16V28Q49 40 35 40H22L7 51 9 39Q2 37 2 26Z"/><path d="M14 17v2m19-2v2m-15 7q6 7 12 0" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/></svg>はなしあいノート</h1><nav><button id="childTab">こども</button><button id="teacherTab" class="light">せんせい</button></nav></header>
 <div id="child"><section><h2><span>１</span>じぶんの はんを えらぼう</h2><div id="join"><label>へやのコード<input id="room" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="すうじ ６けた"></label><small id="check" role="status"></small></div><select id="group" hidden></select><div id="groups"></div></section>
-<section id="talk"><h2><span>２</span>みんなで はなそう</h2><p>ひとりずつ、じゅんばんに はなしてね。</p><div class="row"><button id="start">🎤 はじめる</button><button id="stop" class="stop" disabled>■ とめる</button></div><div id="speechStatus" class="status" role="status">「はじめる」を おしてね。</div><div id="interim"></div><label>はなした こと<textarea id="text" placeholder="ここに もじが でるよ。"></textarea></label><button id="send" hidden disabled>✉ せんせいに おくる</button><details><summary>ほかの こと</summary><div class="row"><button id="download" class="light">もじを のこす</button><button id="clear" class="light">もじを けす</button></div><small>文字はこの端末に残ります。共有端末では使い終わったら「やりなおす」で消してください。音声はブラウザの認識サービスに送られる場合があります。アプリには音声を保存しません。</small></details></section></div>
+<section id="talk"><h2><span>２</span>みんなで はなそう</h2><p>ひとりずつ、じゅんばんに はなしてね。</p><div class="row"><button id="start">🎤 はじめる</button><button id="stop" class="stop" disabled>■ とめる</button></div><div id="speechStatus" class="status" role="status">「はじめる」を おしてね。</div><div id="interim"></div><label>はなした こと<textarea id="text" placeholder="ここに もじが でるよ。"></textarea></label><div id="extra" hidden>
+<p>きまらなくても、そのまま おくれるよ。</p>
+<button id="ideaStart">⭐ はんの かんがえを はなす</button>
+<button id="ideaStop" class="stop" hidden>■ とめる</button>
+<div id="ideaBox" hidden><label>はんの かんがえ<textarea id="idea" placeholder="いろいろな いけんが あっても いいよ。"></textarea></label><button class="light" id="omit">かんがえだけ けす</button></div>
+</div><button id="send" hidden disabled>✉ せんせいに おくる</button><details><summary>ほかの こと</summary><div class="row"><button id="download" class="light">もじを のこす</button><button id="clear" class="light">もじを けす</button></div><small>文字はこの端末に残ります。共有端末では使い終わったら「やりなおす」で消してください。音声はブラウザの認識サービスに送られる場合があります。アプリには音声を保存しません。</small></details></section></div>
 <div id="teacher" hidden><section><h2>新しい部屋を作る</h2><div class="row"><label>授業名<input id="title" value="グループの話し合い" maxlength="80"></label><label>班の数<select id="count"></select></label><button id="create">＋ 部屋を作る</button></div><details><summary>先生専用リンクの保存・端末の変更</summary><div id="teacherAuth"></div></details></section>
 <section id="teacherTools" hidden><h2>みんなの提出</h2><label>保存した部屋<select id="savedRooms"></select></label><div id="teacherStatus" class="status" role="status">部屋を作ると、子ども用リンクが表示されます。</div><div id="controls" hidden><div class="row"><label>部屋のコード<input id="teacherRoom" readonly></label><button id="add">＋ １班追加</button><button id="refresh">提出を確認</button></div><p id="share"></p><div id="cards" class="grid"></div><div class="row"><button id="copy" class="light">全班分をコピー</button><button id="export" class="light">全班分を保存</button><button id="close" class="light">受付を終了</button><button id="deleteRoom" class="stop">部屋を削除</button></div><textarea id="combined" hidden readonly></textarea></div><small>提出した文字はアプリ内に保存されます。先生専用リンクは他の人に渡さないでください。共有端末での先生画面の利用は避けてください。</small></section></div></main><script>
 function uuid(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');}
@@ -25,12 +31,27 @@ const $=id=>document.getElementById(id);for(let i=1;i<=12;i++)$('count').append(
 let sentAttempt=null,running=false,recognizer=null,restartTimer=null,stopping=false,lastError='',submissions=[],roomInfo=null,busy=false,attempt=uuid();
 const q=new URLSearchParams(location.search);const childOnly=q.has('room');if(childOnly)$('teacherTab').hidden=true;const initialRoom=q.get('room')||'';$('room').value=/^\d{6}$/.test(initialRoom)?initialRoom:'';if(initialRoom&&!/^\d{6}$/.test(initialRoom))status('せんせいに あたらしい リンクを もらってね。');
 let openRoom=false;
-function draftId(){return 'talk.draft.'+$('room').value.trim()+'.'+$('group').value}function saveDraft(){localStorage.setItem(draftId(),JSON.stringify({text:$('text').value,attempt}))}function restore(){try{const v=JSON.parse(localStorage.getItem(draftId())||'null');$('text').value=(v?.text||'').trim();attempt=v?.attempt||uuid()}catch{$('text').value=''}buttons()}restore();
+let target='text';
+const divider='\n\n【はんの かんがえ】\n';
+function submission(){
+ const idea=$('idea').value.trim();
+ return $('text').value+(idea?divider+idea:'')
+}
+function draftId(){return 'talk.draft.'+$('room').value.trim()+'.'+$('group').value}function saveDraft(){localStorage.setItem(draftId(),JSON.stringify({text:$('text').value,idea:$('idea').value,attempt}))}function restore(){target="text";$("idea").value="";try{const v=JSON.parse(localStorage.getItem(draftId())||'null');$('text').value=(v?.text||'').trim();$('idea').value=v?.idea||'';attempt=v?.attempt||uuid()}catch{$('text').value=''}buttons()}restore();
 function buttons(){
  const done=sentAttempt===attempt;
  $('talk').hidden=childOnly&&!!initialRoom&&!$('group').value&&!!$('room').value;
  $('start').hidden=running||stopping;
- $('stop').hidden=!$('start').hidden;
+ const recordingIdea=target==='idea'&&(running||stopping);
+ $('stop').hidden=!$('start').hidden||recordingIdea;
+ $('extra').hidden=!recordingIdea&&(running||stopping||!$('text').value.trim()&&!$('idea').value);
+ $('ideaBox').hidden=target!=='idea'&&!recordingIdea&&!$('idea').value;
+ $('ideaStart').hidden=recordingIdea;
+ $('ideaStart').disabled=busy||!$('text').value.trim();
+ $('ideaStop').hidden=!recordingIdea;
+ $('ideaStop').disabled=!running;
+ $('idea').readOnly=$('omit').disabled=busy||running||stopping;
+ 
  $('send').hidden=running||stopping||!$('text').value.trim()||!$('group').value;
  $('send').textContent=done?'✓ おくったよ':'✉ せんせいに おくる';
  $('teacherTab').disabled=running||stopping||busy;
@@ -40,14 +61,23 @@ function selectTab(teacher){if(childOnly)teacher=false;$('child').hidden=teacher
 // within one recognition session; separate sessions keep deliberate repetitions.
 function reconcileResults(results){const lines=[];const key=t=>t.normalize('NFKC').replace(/[\s、。！？!?]/g,'');for(const text of results){if(!text.trim())continue;const previous=lines.at(-1);if(previous){const a=key(previous),b=key(text);if(a===b)continue;if(b.startsWith(a)){lines[lines.length-1]=text;continue}if(a.startsWith(b))continue}lines.push(text)}return lines}
 function status(t){$('speechStatus').textContent=t}function recognitionStart(){if(!running)return;const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){running=false;status('マイクが つかえないよ。せんせいを よんでね。');buttons();return}recognizer=new R();recognizer.lang='ja-JP';recognizer.continuous=!/Android/i.test(navigator.userAgent);recognizer.interimResults=true;
-const sessionBase=$('text').value.trim();const finalResults=new Map();
-recognizer.onstart=()=>{status('🎤 きいているよ。おわったら「とめる」を おしてね。');lastError=''};
-recognizer.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const result=e.results[i];const transcript=result[0].transcript.trim();if(result.isFinal){finalResults.set(i,transcript)}else interim+=transcript}const confirmed=reconcileResults([...finalResults.entries()].sort((a,b)=>a[0]-b[0]).map(([,text])=>text));$('text').value=[sessionBase,...confirmed].filter(Boolean).join('\n');saveDraft();$('interim').textContent=interim;$('text').scrollTop=$('text').scrollHeight};
+const sessionBase=$(target).value.trim();const finalResults=new Map();
+recognizer.onstart=()=>{status(target==='idea'?'⭐ はんの かんがえを はなしてね。おわったら「とめる」を おしてね。':'🎤 きいているよ。おわったら「とめる」を おしてね。');lastError=''};
+recognizer.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const result=e.results[i];const transcript=result[0].transcript.trim();if(result.isFinal){finalResults.set(i,transcript)}else interim+=transcript}const confirmed=reconcileResults([...finalResults.entries()].sort((a,b)=>a[0]-b[0]).map(([,text])=>text));$(target).value=[sessionBase,...confirmed].filter(Boolean).join('\n');saveDraft();$('interim').textContent=interim;$(target).scrollTop=$(target).scrollHeight};
 recognizer.onerror=e=>{lastError=e.error;if(e.error!=='no-speech'){running=false;status('マイクが とまったよ。せんせいを よんでね。')}buttons()};
 recognizer.onend=()=>{recognizer=null;$('interim').textContent='';stopping=false;if(running){status('もうすこし まってね…');restartTimer=setTimeout(recognitionStart,150)}else if(!lastError||lastError==='no-speech'){status(!$('text').value.trim()?'もういちど「はじめる」を おしてね。':$('group').value?'もじを みてから「せんせいに おくる」を おしてね。':'もじを みてみよう。')}buttons()};try{recognizer.start()}catch(e){running=false;recognizer=null;status('マイクが つかえないよ。せんせいを よんでね。');buttons()}}
-$('start').onclick=()=>{attempt=uuid();running=true;lastError='';buttons();recognitionStart()};$('stop').onclick=()=>{running=false;clearTimeout(restartTimer);if(recognizer){stopping=true;recognizer.stop()}else status('とまりました。');buttons()};
-$('clear').onclick=()=>{if(confirm('かいた もじを ぜんぶ けしても いい？')){$('text').value='';attempt=uuid();saveDraft();buttons();status('「はじめる」を おしてね。')}};
-function download(content,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}$('download').onclick=()=>download($('text').value,'はなしあい-'+$('group').value+'班.txt');
+function begin(field){target=field;attempt=uuid();running=true;lastError='';buttons();recognitionStart()};$('stop').onclick=()=>{running=false;clearTimeout(restartTimer);if(recognizer){stopping=true;recognizer.stop()}else status('とまりました。');buttons()};
+$('start').onclick=()=>begin('text');
+$('ideaStart').onclick=()=>begin('idea');
+$('ideaStop').onclick=$('stop').onclick;
+$('idea').oninput=()=>{attempt=uuid();saveDraft();buttons()};
+$('omit').onclick=()=>{
+ if(confirm('はんの かんがえだけ けす？ はなしあいは のこるよ。')){
+ target='text';$('idea').value='';$('idea').oninput();status('はなしあいを おくれるよ。')
+ }
+};
+$('clear').onclick=()=>{if(confirm('かいた もじを ぜんぶ けしても いい？')){$('idea').value='';$('text').value='';attempt=uuid();saveDraft();buttons();status('「はじめる」を おしてね。')}};
+function download(content,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}$('download').onclick=()=>download(submission(),'はなしあい-'+$('group').value+'班.txt');
 let managementKey='';
 function getManagementKey(){if(managementKey)return managementKey;const fragment=new URLSearchParams(location.hash.slice(1));const imported=fragment.get('manage');if(imported){if(!/^[a-f0-9]{64}$/.test(imported))throw new Error('先生専用リンクが正しくありません。');localStorage.setItem('talk.managementKey',imported);history.replaceState(null,'',location.pathname+'?teacher=1');selectTab(true);}managementKey=localStorage.getItem('talk.managementKey')||'';if(!/^[a-f0-9]{64}$/.test(managementKey)){managementKey=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('talk.managementKey',managementKey);}return managementKey;}
 async function api(action,data={}){const headers={'Content-Type':'application/json'};if(!['submit','info'].includes(action))headers['x-talk-management-key']=getManagementKey();const response=await fetch(location.hostname==='souka-ict.github.io'?'https://group-talk-text.souka-ict.chatgpt.site/api/talk':'/api/talk',{signal:AbortSignal.timeout(action==='info'?4500:25000),method:'POST',headers,body:JSON.stringify({action,...data})});const result=await response.json();if(!response.ok)throw new Error(result.error||'通信できませんでした。');return result;}
@@ -56,10 +86,19 @@ async function initTeacher(){try{getManagementKey();$('teacherTools').hidden=fal
 $('savedRooms').onchange=()=>{$('controls').hidden=true;if($('savedRooms').value){$('teacherRoom').value=$('savedRooms').value;refresh();}};
 $('deleteRoom').onclick=async()=>{if(!confirm('この部屋と全班の提出を削除します。元に戻せません。削除しますか？'))return;try{await api('delete',{room:$('teacherRoom').value.trim()});localStorage.removeItem('talk.teacherRoom');submissions=[];roomInfo=null;$('controls').hidden=true;$('teacherRoom').value='';$('cards').replaceChildren();$('share').replaceChildren();$('combined').value='';$('teacherStatus').textContent='削除しました。';await loadRooms();}catch(e){$('teacherStatus').textContent=e.message}};
 let started=false;function teacher(){selectTab(true);if(!started){started=true;initTeacher()}}if(!childOnly){$('teacherTab').onclick=teacher;if(q.get('teacher')||location.hash.includes('manage='))teacher()}
-$('send').onclick=async()=>{busy=true;buttons();status('せんせいに おくっているよ…');try{const r=await api('submit',{room:$('room').value.trim(),group:Number($('group').value),text:$('text').value,submissionId:attempt});sentAttempt=attempt;status('🌟 せんせいに とどいたよ！')}catch(e){status('とどいたか わからないよ。もじは そのままで、せんせいを よんでね。')}finally{busy=false;buttons()}};
+$('send').onclick=async()=>{busy=true;buttons();status('せんせいに おくっているよ…');try{const r=await api('submit',{room:$('room').value.trim(),group:Number($('group').value),text:submission(),submissionId:attempt});sentAttempt=attempt;status('🌟 せんせいに とどいたよ！')}catch(e){status('とどいたか わからないよ。もじは そのままで、せんせいを よんでね。')}finally{busy=false;buttons()}};
 $('create').onclick=async()=>{const b=$('create');b.disabled=true;try{const r=await api('create',{title:$('title').value,count:Number($('count').value)});$('teacherRoom').value=r.room;$('teacherStatus').textContent='部屋を作りました。コード：'+r.room;await loadRooms();await refresh()}catch(e){$('teacherStatus').textContent=e.message}finally{b.disabled=false}};
 async function refresh(){try{const r=await api('list',{room:$('teacherRoom').value.trim()});if($('teacherRoom').value!==r.room)return;$('controls').hidden=false;$('add').disabled=!!r.closed||r.count>=12;$('add').textContent=r.count>=12?'12班（上限）':'＋ '+(r.count+1)+'班を追加';roomInfo=r;submissions=r.submissions;localStorage.setItem('talk.teacherRoom',r.room);$('savedRooms').value=r.room;$('teacherStatus').textContent=r.title+' · 部屋 '+r.room+' · '+new Set(submissions.map(x=>x.group)).size+'/'+r.count+'班 提出済み · '+(r.closed?'受付終了':'受付中');const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('room',$('teacherRoom').value.trim());$('share').replaceChildren();const a=document.createElement('a');a.href=u.toString();a.textContent='子ども用リンクを開く';a.target='_blank';a.rel='noopener';$('share').append(a);const copyLink=document.createElement('button');copyLink.className='light';copyLink.textContent='リンクをコピー';copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(u.toString());$('teacherStatus').textContent='子ども用リンクをコピーしました。'}catch{$('teacherStatus').textContent=u.toString()}};$('share').append(copyLink);render()}catch(e){$('teacherStatus').textContent='受け取りを確認できません：'+e.message}}
-function render(){$('cards').replaceChildren();let parts=[];for(let g=1;g<=roomInfo.count;g++){const entries=submissions.filter(x=>x.group===g);const card=document.createElement('article');card.className='card';paint(card,g);const h=document.createElement('h2');h.textContent=g+'班 · '+(entries.length?'提出済み':'未提出');card.append(h);for(const x of entries){const details=document.createElement('details');details.open=true;const sum=document.createElement('summary');sum.textContent=x.time;const pre=document.createElement('pre');pre.textContent=x.text;details.append(sum,pre);card.append(details);parts.push('【'+g+'班 / '+x.time+'】\n'+x.text)}$('cards').append(card)}$('combined').value=roomInfo.title+'\n\n'+parts.join('\n\n');}
+function render(){$('cards').replaceChildren();let parts=[];for(let g=1;g<=roomInfo.count;g++){const entries=submissions.filter(x=>x.group===g);const card=document.createElement('article');card.className='card';paint(card,g);const h=document.createElement('h2');h.textContent=g+'班 · '+(entries.length?'提出済み':'未提出');card.append(h);for(const x of entries){const details=document.createElement('details');details.open=true;const sum=document.createElement('summary');sum.textContent=x.time;const pre=document.createElement('pre');const split=x.text.lastIndexOf(divider);
+if(split>0){
+ const idea=document.createElement('pre');
+ idea.className='ideaNote';
+ idea.textContent='⭐ はんの かんがえ\n'+x.text.slice(split+divider.length);
+ card.append(idea);
+ details.open=false;
+ sum.textContent='話し合いの全文 · '+x.time;
+}
+pre.textContent=split>0?x.text.slice(0,split):x.text;details.append(sum,pre);card.append(details);parts.push('【'+g+'班 / '+x.time+'】\n'+x.text)}$('cards').append(card)}$('combined').value=roomInfo.title+'\n\n'+parts.join('\n\n');}
 $('refresh').onclick=refresh;$('copy').onclick=async()=>{if(!submissions.length){$('teacherStatus').textContent='まず提出を確認してください。';return}try{await navigator.clipboard.writeText($('combined').value);$('teacherStatus').textContent='全班分をコピーしました。ChatGPTに貼り付けられます。'}catch{$('combined').hidden=false;$('combined').select();$('teacherStatus').textContent='コピーできませんでした。表示された全文を選択してコピーしてください。'}};$('export').onclick=()=>{if(submissions.length)download($('combined').value,'全班のはなしあい.txt');else $('teacherStatus').textContent='まず提出を確認してください。'};$('close').onclick=async()=>{if(!confirm('この部屋の受付を終了しますか？'))return;try{await api('close',{room:$('teacherRoom').value.trim()});await refresh()}catch(e){$('teacherStatus').textContent=e.message}};
 window.addEventListener('beforeunload',e=>{if(running||busy){e.preventDefault();e.returnValue=''}});
 const palette=[['#dce9ff','#254caa'],['#ffe3ed','#ae2353'],['#d2f5ec','#006956'],['#fff0bd','#8b5000'],['#eae0ff','#6532ad'],['#ffdfcc','#9c3f12']];
